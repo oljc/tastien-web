@@ -1,0 +1,18 @@
+name: 功能建议 / Feature request
+description: 说明使用场景、期望行为和验收方式
+labels: [enhancement]
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 谁在什么场景遇到困难？
+      description: 请使用虚构数据，勿提交凭据、个人信息或漏洞细节。
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 期望行为和验收条件
+      description: 涉及权限时说明哪些角色和门店可以使用，哪些必须拒绝。
+    validations:
+      required: true

@@ -1,5 +1,7 @@
 allowBuilds:
   lefthook: true
 minimumReleaseAgeExclude:
-  - antd@6.6.4
   - lefthook-freebsd-arm64@2.3.3
+# geojson-flatten pins a vulnerable CLI dependency (GHSA-xvch-5gv4-984h).
+overrides:
+  "geojson-flatten@0.2.4>minimist": 1.2.8

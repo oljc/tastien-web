@@ -1,0 +1,125 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+  workflow_dispatch:
+    inputs:
+      check_api:
+        description: Compare adopted types with the public API release
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      release:
+        type: boolean
+        default: false
+    outputs:
+      artifact:
+        value: ${{ jobs.verify.outputs.artifact }}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  dependencies:
+    if: >-
+      (github.event_name == 'pull_request' || github.event_name == 'merge_group') &&
+      (!github.event.repository.private || vars.DEPENDENCY_REVIEW == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+          fail-on-scopes: runtime, development, unknown
+          license-check: false
+          show-openssf-scorecard: false
+
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      artifact: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: ${{ github.event_name == 'pull_request' && '2' || '1' }}
+      - name: Detect documentation-only PRs
+        id: scope
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # Compare the actual merge tree. Unknown bases and diff failures fall back to full CI.
+          if git diff --quiet "$BASE" HEAD -- . ':(exclude,top,glob)*.md' \
+            ':(exclude).github/*.md' ':(exclude).github/ISSUE_TEMPLATE/*' ':(exclude).github/banner.svg'; then
+            echo "docs=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.scope.outputs.docs != 'true'
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - name: Enable pinned pnpm
+        id: pnpm
+        if: steps.scope.outputs.docs != 'true'
+        run: |
+          corepack enable pnpm
+          echo "store=$(pnpm store path)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.scope.outputs.docs != 'true' && !inputs.release
+        with:
+          path: ${{ steps.pnpm.outputs.store }}
+          key: pnpm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
+      - name: Install locked dependencies
+        if: steps.scope.outputs.docs != 'true'
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Check code quality
+        if: steps.scope.outputs.docs != 'true'
+        run: pnpm check
+      - name: Audit release dependencies
+        if: inputs.release
+        run: pnpm audit --audit-level high
+      - name: Check types
+        if: steps.scope.outputs.docs != 'true'
+        run: pnpm typecheck
+      - name: Build application
+        if: steps.scope.outputs.docs != 'true'
+        run: pnpm exec vite build
+      - name: Verify the adopted API release
+        if: github.event_name == 'workflow_dispatch' && inputs.check_api
+        env:
+          REPO: ${{ vars.API_REPOSITORY }}
+        run: |
+          [[ "$REPO" =~ ^[a-zA-Z0-9_-]+/[a-zA-Z0-9_.-]+$ ]]
+          read -r _ _ version _ _ digest < src/types/openapi.d.ts
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$digest" =~ ^[a-f0-9]{64}$ ]]
+          file="$RUNNER_TEMP/openapi.json"
+          curl --proto '=https' --fail --location --retry 2 -o "$file" \
+            "https://github.com/$REPO/releases/download/api-v$version/openapi.json"
+          echo "$digest  $file" | sha256sum -c -
+          pnpm api:types "$file" --check
+      - name: Generate production SBOM
+        if: inputs.release
+        run: pnpm sbom --prod --sbom-type application --sbom-format cyclonedx > sbom.cdx.json
+      - name: Upload verified build
+        id: upload
+        if: inputs.release
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ github.run_attempt }}
+          path: |
+            dist/
+            LICENSE
+            sbom.cdx.json
+          include-hidden-files: true
+          compression-level: 1
+          if-no-files-found: error
+          retention-days: 7

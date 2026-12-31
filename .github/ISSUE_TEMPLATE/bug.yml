@@ -1,0 +1,26 @@
+name: 问题报告 / Bug report
+description: 提供可复现的异常行为
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: 请使用虚构数据。不要公开漏洞细节、个人信息、令牌或密钥。
+  - type: textarea
+    id: context
+    attributes:
+      label: 版本与环境 / Environment
+      description: 提交号、浏览器版本、页面路径和脱敏截图，涉及权限时说明任职和门店范围。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 最小复现步骤 / Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期与实际结果 / Expected and actual results
+    validations:
+      required: true
