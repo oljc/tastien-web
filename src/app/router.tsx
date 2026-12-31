@@ -1,13 +1,12 @@
-import type { ComponentType } from "react";
+import { type ComponentType, lazy, Suspense } from "react";
 import type { RouteObject } from "react-router";
 import { createBrowserRouter } from "react-router";
-import LoginPage from "@/features/login";
 import { AuthGuard } from "@/layouts/AuthGuard";
-import { DynamicPage } from "@/layouts/DynamicPage";
-import { Layout } from "@/layouts/Layout";
 import { SessionSync } from "@/session/SessionSync";
 
-/** 次要懒加载路由第一次打开时的占位。登录和主壳是静态引入，刷新不会走到这里。 */
+// 保持守卫同步挂载，会话查询与工作台资源下载并行。
+const Workspace = lazy(() => import("@/layouts/Layout").then(({ Layout }) => ({ default: Layout })));
+
 function AppHydrateFallback() {
 	return (
 		<div
@@ -35,7 +34,7 @@ export const router = createBrowserRouter([
 		HydrateFallback: AppHydrateFallback,
 		Component: SessionSync,
 		children: [
-			{ path: "/login", Component: LoginPage },
+			{ path: "/login", lazy: lazyNamed(() => import("@/features/login"), "default") },
 			{ path: "/401", lazy: lazyNamed(() => import("@/features/error"), "UnauthorizedPage") },
 			{ path: "/404", lazy: lazyNamed(() => import("@/features/error"), "NotFoundPage") },
 			{ path: "/403", lazy: lazyNamed(() => import("@/features/error"), "ForbiddenPage") },
@@ -44,12 +43,15 @@ export const router = createBrowserRouter([
 				Component: AuthGuard,
 				children: [
 					{
-						Component: Layout,
-						children: [{ path: "*", Component: DynamicPage }],
+						path: "*",
+						element: (
+							<Suspense fallback={<AppHydrateFallback />}>
+								<Workspace />
+							</Suspense>
+						),
 					},
 				],
 			},
-			{ path: "*", lazy: lazyNamed(() => import("@/features/error"), "NotFoundPage") },
 		],
 	},
 ]);

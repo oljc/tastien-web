@@ -1,13 +1,12 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { Avatar, Button, Dropdown, type MenuProps, Tooltip } from "antd";
 import clsx from "clsx";
-import { useEffect, useRef, useState } from "react";
+import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { env } from "@/app/env";
 import type { MenuNode } from "@/app/menu-types";
 import { feedbackScope, message } from "@/components/Feedback";
 import { Icon } from "@/components/Icon";
-import { openSettings } from "@/features/settings";
 import { changeOrganization, logoutSession, useMe } from "@/session";
 import { useTabStore } from "@/stores/tab-store";
 import { useUiStore } from "@/stores/ui-store";
@@ -37,12 +36,38 @@ function Brand() {
 	);
 }
 
+const loadSettings = () => import("@/features/settings");
+const preloadSettings = () => {
+	void loadSettings().catch(() => {});
+};
+
 function HeaderActions() {
 	const theme = useUiStore((s) => s.theme);
 	const fullscreen = useUiStore((s) => s.fullscreen);
 	const settingsOpen = useUiStore((s) => s.settingsEntry !== null);
 	const toggleTheme = useUiStore((s) => s.toggleTheme);
 	const toggleFullscreen = useUiStore((s) => s.toggleFullscreen);
+
+	const [SettingsPanel, setSettingsPanel] = useState<typeof import("@/features/settings").SettingsPanel>();
+	const [loading, setLoading] = useState(false);
+
+	async function openSettings({ currentTarget }: MouseEvent<HTMLElement>) {
+		if (loading) return;
+		if (!SettingsPanel) {
+			setLoading(true);
+			try {
+				const panel = await loadSettings();
+				if (!currentTarget.isConnected) return;
+				setSettingsPanel(() => panel.SettingsPanel);
+			} catch {
+				if (currentTarget.isConnected) message.error("设置加载失败，请刷新页面后重试");
+				return;
+			} finally {
+				setLoading(false);
+			}
+		}
+		useUiStore.getState().openSettings();
+	}
 
 	useEffect(() => {
 		const sync = () => useUiStore.setState({ fullscreen: Boolean(document.fullscreenElement) });
@@ -80,9 +105,13 @@ function HeaderActions() {
 					aria-label="设置"
 					aria-haspopup="dialog"
 					aria-expanded={settingsOpen}
-					onClick={() => openSettings()}
+					loading={loading && { delay: 180 }}
+					onPointerEnter={preloadSettings}
+					onFocus={preloadSettings}
+					onClick={openSettings}
 				/>
 			</Tooltip>
+			{SettingsPanel && <SettingsPanel />}
 		</div>
 	);
 }

@@ -1,13 +1,12 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { Button, Checkbox, Form, Input, Modal, Tabs, Typography } from "antd";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { lazy, useEffect, useEffectEvent, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { ApiError, isCancelError } from "@/api/client";
 import { Authorization } from "@/auth/authorization";
 import { feedbackScope, message } from "@/components/Feedback";
 import type { FormSchema } from "@/components/FormPro";
 import { Icon } from "@/components/Icon";
-import { ModalForm } from "@/components/ModalForm";
 import { completeLogout, startSession } from "@/session";
 import { notifySession } from "@/session/queries";
 import type { components } from "@/types/openapi";
@@ -22,6 +21,11 @@ type Stage =
 type Sms = { phone: string | undefined; resendAt: number; expiresAt: number };
 type Captcha = { image: HTMLImageElement; expiresAt: number };
 type Values = { username: string; password: string; phone: string; code: string; captcha: string; confirm: string };
+// 仅个人安全操作使用弹窗，登录页不依赖业务表单控件。
+const AuthModal = lazy(async () => {
+	const { ModalForm } = await import("@/components/ModalForm");
+	return { default: ModalForm<Values> };
+});
 const titles = {
 	reset: "找回密码",
 	recover: "人工恢复账号",
@@ -506,7 +510,7 @@ export function AuthForm({
 				];
 
 		return (
-			<ModalForm<Values>
+			<AuthModal
 				open
 				mode="action"
 				form={form}

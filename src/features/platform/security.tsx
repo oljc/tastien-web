@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { App, Button, Card, Descriptions, Space, Tabs } from "antd";
-import { useState } from "react";
+import { App, Button, Card, Descriptions, Space, Spin, Tabs } from "antd";
+import { Suspense, useState } from "react";
 import { api } from "@/api/client";
 import { TablePro } from "@/components/TablePro";
 import { AuthForm } from "@/features/auth";
@@ -132,7 +132,11 @@ export default function PersonalSecurityPage() {
 					},
 				]}
 			/>
-			{mode && <AuthForm initial={mode} onClose={() => setMode(undefined)} />}
+			{mode && (
+				<Suspense fallback={<Spin fullscreen delay={180} />}>
+					<AuthForm initial={mode} onClose={() => setMode(undefined)} />
+				</Suspense>
+			)}
 		</PlatformPage>
 	);
 }

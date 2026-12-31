@@ -79,11 +79,6 @@ const SETTINGS_SECTIONS: SettingsSectionDef[] = [
 	},
 ];
 
-/** 打开设置面板。 */
-export const openSettings = (section?: SettingsSectionId): void => {
-	useUiStore.getState().openSettings(section);
-};
-
 function filterSections(query: string): SettingsSectionDef[] {
 	const normalized = query.trim().toLowerCase();
 	if (!normalized) return SETTINGS_SECTIONS;

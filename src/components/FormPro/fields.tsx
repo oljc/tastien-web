@@ -1,6 +1,5 @@
-import { Cascader, DatePicker, Input, InputNumber, Radio, Segmented, Select, Space, Switch } from "antd";
+import { Input, InputNumber, Radio, Segmented, Select, Space, Switch } from "antd";
 import { lazy, type ReactNode, Suspense } from "react";
-import { DepartmentPicker } from "@/components/DepartmentPicker";
 import { Icon } from "@/components/Icon";
 import { IconPicker, type IconPickerProps } from "@/components/IconPicker";
 import {
@@ -25,9 +24,19 @@ const fieldPrefix = (name: "MailOutlined" | "MobileOutlined" | "UserOutlined" | 
 	<Icon name={name} style={{ color: "var(--ant-color-text-quaternary)" }} />
 );
 
+const DatePicker = lazy(() => import("antd/es/date-picker"));
+const RangePicker = lazy(() =>
+	import("antd/es/date-picker").then(({ default: picker }) => ({ default: picker.RangePicker })),
+);
+const Cascader = lazy(() => import("antd/es/cascader"));
+const DepartmentPicker = lazy(() =>
+	import("@/components/DepartmentPicker").then(({ DepartmentPicker }) => ({ default: DepartmentPicker })),
+);
 const Editor = lazy(() => import("@/components/Editor").then((m) => ({ default: m.Editor })));
 
 const FULL = { width: "100%" } as const;
+// 仅挂起控件，保留 Form.Item 的字段注册、校验和布局。
+const fieldPlaceholder = <div aria-busy="true" style={{ height: "var(--ant-control-height, 32px)" }} />;
 
 const searchOf = (options: unknown) =>
 	Array.isArray(options) && options.length >= 6 ? { optionFilterProp: "label" as const } : false;
@@ -121,15 +130,21 @@ export const SegmentedField = (props: Record<string, unknown>) => {
 };
 
 export const DateField = (props: Record<string, unknown>) => (
-	<DatePicker allowClear style={FULL} placeholder="请选择" {...props} />
+	<Suspense fallback={fieldPlaceholder}>
+		<DatePicker allowClear style={FULL} placeholder="请选择" {...props} />
+	</Suspense>
 );
 
 export const CascaderField = (props: Record<string, unknown>) => (
-	<Cascader style={FULL} placeholder="请选择" {...props} />
+	<Suspense fallback={fieldPlaceholder}>
+		<Cascader style={FULL} placeholder="请选择" {...props} />
+	</Suspense>
 );
 
 export const DateRangeField = (props: Record<string, unknown>) => (
-	<DatePicker.RangePicker allowClear style={FULL} placeholder={["开始日期", "结束日期"]} {...props} />
+	<Suspense fallback={fieldPlaceholder}>
+		<RangePicker allowClear style={FULL} placeholder={["开始日期", "结束日期"]} {...props} />
+	</Suspense>
 );
 
 export const SwitchField = (props: Record<string, unknown>) => <Switch {...props} />;
@@ -214,6 +229,11 @@ registerField("richtext", RichTextField, { wide: true });
 
 registerField(
 	"department",
-	({ units, ...props }) => (Array.isArray(units) ? <DepartmentPicker units={units} {...props} /> : null),
+	({ units, ...props }) =>
+		Array.isArray(units) ? (
+			<Suspense fallback={fieldPlaceholder}>
+				<DepartmentPicker units={units} {...props} />
+			</Suspense>
+		) : null,
 	{ choice: true },
 );

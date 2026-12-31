@@ -1,12 +1,11 @@
 import { Alert, Button, Watermark } from "antd";
 import { useEffect } from "react";
-import { Outlet } from "react-router";
 import { currentMaterial, materialStyle } from "@/app/material";
 import surface from "@/app/material.module.css";
 import { visibleMenus } from "@/app/menu-utils";
 import { useMenus } from "@/app/permissions";
-import { SettingsPanel } from "@/features/settings";
 import { ContentSkeleton } from "@/layouts/ContentSkeleton";
+import { DynamicPage } from "@/layouts/DynamicPage";
 import { HeaderBar } from "@/layouts/HeaderBar";
 import { MultiTabs } from "@/layouts/MultiTabs";
 import { useMeQuery } from "@/session";
@@ -31,7 +30,7 @@ export function Layout() {
 		return () => window.removeEventListener("online", onOnline);
 	}, [meQuery.refetch]);
 
-	const frame = me ? <Outlet key={workspaceOwner(me)} /> : <ContentSkeleton />;
+	const frame = me ? <DynamicPage key={workspaceOwner(me)} /> : <ContentSkeleton />;
 	const viewport = watermark ? (
 		<Watermark inherit={false} content={watermark} font={{ fontSize: 14 }} className={styles.viewport}>
 			{frame}
@@ -62,7 +61,6 @@ export function Layout() {
 				{me && <MultiTabs />}
 				{viewport}
 			</ResizableBody>
-			<SettingsPanel />
 		</div>
 	);
 }
