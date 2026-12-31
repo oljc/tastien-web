@@ -1,0 +1,362 @@
+.workspace {
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.layout {
+	display: grid;
+	grid-template-columns: minmax(200px, 252px) minmax(0, 1fr);
+	gap: 16px;
+	align-items: stretch;
+	padding: 16px;
+	flex: 1;
+	min-height: 0;
+	grid-template-rows: minmax(0, 1fr);
+	background: var(--ant-color-bg-container);
+	border-radius: var(--ant-border-radius-lg);
+}
+
+.sidebar,
+.panel,
+.content,
+.operations {
+	display: grid;
+	align-content: start;
+	gap: 12px;
+	min-width: 0;
+}
+
+.sidebar {
+	min-height: 0;
+	height: 100%;
+	padding: 12px;
+	border-radius: var(--ant-border-radius-lg);
+	background: var(--ant-color-fill-quaternary);
+}
+
+.panel {
+	min-height: 0;
+	overflow: auto;
+	gap: 0;
+}
+
+.panel[data-mode="members"] {
+	grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+.row,
+.detailHeader,
+.permissionFooter {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px;
+	min-width: 0;
+}
+
+.sidebar h2,
+.detailHeader h2 {
+	margin: 0;
+	font-size: 16px;
+	line-height: 1.35;
+}
+
+.detailHeader {
+	align-items: flex-start;
+	padding: 4px 4px 14px;
+	overflow-wrap: anywhere;
+}
+
+.detailHeader h2 {
+	font-size: 21px;
+}
+
+.detailHeader p {
+	margin: 4px 0 0;
+}
+
+.navigation {
+	min-width: 0;
+	padding: 0 4px;
+}
+
+.content {
+	padding: 12px 4px 0;
+}
+
+.content[hidden] {
+	display: none;
+}
+
+.roleList {
+	display: grid;
+	gap: 3px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	min-height: 0;
+	align-content: start;
+	overflow-y: auto;
+	scrollbar-gutter: stable;
+}
+
+.role {
+	justify-content: flex-start;
+	height: auto;
+	min-width: 0;
+	padding: 10px 12px;
+	text-align: start;
+}
+
+.role[aria-pressed="true"] {
+	background: var(--ant-color-primary-bg);
+	color: var(--ant-color-text);
+}
+
+.roleCopy,
+.operationName {
+	display: grid;
+	gap: 2px;
+	min-width: 0;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.roleTitle,
+.groupTitle {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 8px;
+}
+
+.roleTitle :global(.ant-tag),
+.groupTitle :global(.ant-tag) {
+	margin-inline-end: 0;
+}
+
+.roleCopy code,
+.operationName code {
+	font-size: 11px;
+	color: var(--ant-color-text-secondary);
+}
+
+.search {
+	max-width: 256px;
+}
+
+.operations :global(.ant-collapse-item) + :global(.ant-collapse-item) {
+	border-top: 1px solid var(--ant-color-border-secondary);
+}
+
+.operation {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 6px 12px;
+	padding: 6px 8px;
+	border-bottom: 1px solid var(--ant-color-border-secondary);
+}
+
+.operation[data-dirty="true"] {
+	background: var(--ant-color-warning-bg);
+}
+
+.scope {
+	min-width: 132px;
+}
+
+.mobile {
+	display: none;
+}
+.sidebar small,
+.label small {
+	color: var(--ant-color-text-secondary);
+	font-size: 12px;
+	font-weight: 400;
+}
+.roleTitle :global(.ant-tag) {
+	font-size: 11px;
+	line-height: 17px;
+	padding-inline: 5px;
+}
+.role[aria-pressed="true"] strong {
+	color: var(--ant-color-primary-text);
+}
+.navigation :global(.ant-tabs-nav) {
+	margin-bottom: 0;
+}
+.toolbar {
+	display: flex;
+	gap: 12px;
+	justify-content: space-between;
+	padding: 16px 4px;
+	border-bottom: 1px solid var(--ant-color-border-secondary);
+	margin-bottom: 10px;
+}
+.tree {
+	overflow-x: auto;
+}
+.tree :global(.ant-tree-treenode) {
+	align-items: center;
+	padding-inline: 4px;
+	min-height: 32px;
+}
+.tree :global(.ant-tree-treenode):is(:hover, :focus-within) {
+	background: var(--ant-color-fill-quaternary);
+	border-radius: 4px;
+}
+.tree :global(.ant-tree-switcher) {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	align-self: center;
+	height: 32px;
+}
+.tree :global(.ant-tree-switcher .anticon) {
+	transform: none !important;
+	color: var(--ant-color-text-secondary);
+	width: 16px;
+	height: 16px;
+}
+.tree :global(.ant-tree-node-content-wrapper) {
+	min-width: 0;
+	padding: 0 4px;
+}
+.tree :global(.ant-tree-node-content-wrapper:hover) {
+	background: transparent;
+}
+.treeRow,
+.label,
+.treeActions {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	gap: 8px;
+}
+.treeRow {
+	min-height: 32px;
+}
+.label,
+.help {
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+	padding: 0;
+	color: inherit;
+	font: inherit;
+}
+.label {
+	color: var(--ant-color-text);
+	flex: 1;
+	text-align: left;
+	font-size: 14px;
+	line-height: 32px;
+}
+.label :global(.anticon),
+.help,
+.treeActions button {
+	color: var(--ant-color-text-secondary);
+}
+.label span:not(:global(.anticon)),
+.label code {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	background: var(--ant-color-fill-tertiary);
+	border-radius: 5px;
+	padding: 0 6px;
+	line-height: 18px;
+	color: var(--ant-color-text-secondary);
+	font-size: 11px;
+}
+.label[data-muted="true"] {
+	opacity: 0.6;
+}
+.help {
+	line-height: 1;
+	margin-left: 4px;
+}
+.label:hover,
+.help:hover {
+	color: var(--ant-color-primary-text);
+}
+.treeActions {
+	gap: 4px;
+}
+.treeActions button:last-child:hover {
+	color: var(--ant-color-error);
+}
+.impact {
+	max-width: min(320px, 70vw);
+	max-height: 35vh;
+	overflow: auto;
+	overflow-wrap: anywhere;
+}
+@media (hover: hover) and (pointer: fine) {
+	.treeActions,
+	.tree :global(.ant-tree-draggable-icon) {
+		opacity: 0;
+	}
+	.tree :global(.ant-tree-treenode):is(:hover, :focus-within) :is(.treeActions, :global(.ant-tree-draggable-icon)) {
+		opacity: 1;
+	}
+}
+.operation,
+.heading {
+	display: grid;
+	grid-template-columns: minmax(140px, 1fr) 180px minmax(160px, 30%);
+	gap: 8px;
+}
+.heading {
+	color: var(--ant-color-text-secondary);
+	background: var(--ant-color-fill-quaternary);
+	padding: 7px 24px;
+	font-size: 12px;
+}
+.permissionFooter {
+	border-top: 1px solid var(--ant-color-border-secondary);
+	position: sticky;
+	bottom: 0;
+	background: var(--ant-color-bg-container);
+	padding-block: 10px;
+	z-index: 1;
+}
+@media (max-width: 920px) {
+	.operation {
+		display: flex;
+	}
+	.heading {
+		display: none;
+	}
+}
+@media (max-width: 740px) {
+	.layout {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 10px;
+		grid-template-rows: auto minmax(0, 1fr);
+		gap: 6px;
+	}
+	.mobile {
+		display: block;
+	}
+	.layout > .sidebar,
+	.label code {
+		display: none;
+	}
+	.navigation :global(.ant-tabs-tab + .ant-tabs-tab) {
+		margin-inline-start: 12px;
+	}
+	.treeRow {
+		min-width: 180px;
+	}
+	.treeActions {
+		gap: 0;
+	}
+}

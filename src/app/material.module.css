@@ -1,0 +1,68 @@
+.material {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	overflow: hidden;
+	--mat-base: color-mix(in srgb, var(--ant-color-bg-layout), var(--mat-tone) 6%);
+	--mat-dye: var(--mat-primary);
+	--mat-contrast: 0.36;
+	--mat-grain-opacity: 0.15;
+	--mat-color: color-mix(in srgb, var(--mat-primary) 72%, var(--ant-color-text-base));
+	--mat-wash: color-mix(in srgb, var(--mat-dye) calc(var(--mat-tint) * var(--mat-light) * 46%), transparent);
+	--mat-highlight: color-mix(in srgb, var(--ant-color-bg-container) calc(var(--mat-light) * 92%), transparent);
+	--mat-shade: color-mix(in srgb, var(--ant-color-text-base) calc(var(--mat-light) * 13%), transparent);
+	background:
+		radial-gradient(ellipse 50% 54% at 0 0, var(--mat-wash), transparent 85%),
+		radial-gradient(ellipse 37% 46% at 80% -8%, var(--mat-wash), transparent),
+		radial-gradient(ellipse 40% 48% at 5% 103%, var(--mat-wash), transparent),
+		linear-gradient(
+			128deg,
+			transparent 1%,
+			var(--mat-highlight) 27%,
+			transparent 52%,
+			var(--mat-shade) 74%,
+			transparent
+		),
+		color-mix(in srgb, var(--mat-dye) calc(var(--mat-tint) * 12%), var(--mat-base));
+}
+:global(html[data-theme="dark"]) .material {
+	--mat-shade: color-mix(in srgb, var(--ant-color-bg-layout) calc(var(--mat-light) * 46%), transparent);
+	--mat-ground: color-mix(in srgb, var(--ant-color-bg-layout), var(--ant-color-bg-container) 45%);
+	--mat-base: color-mix(in srgb, var(--mat-ground), var(--mat-tone) 1.8%);
+	--mat-dye: color-mix(in srgb, var(--ant-color-primary-bg) 32%, var(--mat-base));
+	--mat-contrast: 0.2;
+	--mat-grain-opacity: 0.04;
+}
+/* 在蒙版外柔化纹样，表面颗粒和前景始终清晰。 */
+.pattern,
+.pattern::before,
+.material[data-grain]::after {
+	position: absolute;
+	inset: 0;
+}
+.pattern {
+	filter: var(--mat-softness);
+	opacity: calc(var(--mat-depth) * var(--mat-contrast));
+}
+.pattern::before {
+	content: "";
+	mask: var(--mat-pattern) 0 0 / var(--mat-tile) auto var(--mat-repeat);
+	background: radial-gradient(ellipse 280px 98px at 90px calc(100% - 68px), transparent 54%, var(--mat-color));
+}
+.material[data-grain]::after {
+	content: "";
+	mask: url("../assets/patterns/grain.svg");
+	mask-mode: luminance;
+	background: var(--ant-color-text-base);
+	opacity: calc(var(--mat-grain) * var(--mat-grain-opacity));
+}
+@media (prefers-reduced-transparency: reduce) {
+	.material {
+		background: var(--mat-base);
+	}
+	.pattern,
+	.material[data-grain]::after {
+		display: none;
+	}
+}

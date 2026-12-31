@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/brand/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="塔斯汀一体化运营平台" />
+    <title>塔斯汀一体化运营平台</title>
+    <script>
+      (() => {
+        let raw;
+        let state;
+        try {
+          raw = localStorage.getItem("tastien-ui");
+          if (!raw) return;
+          state = JSON.parse(raw).state;
+          if (state && state.theme === "dark") document.documentElement.dataset.theme = "dark";
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

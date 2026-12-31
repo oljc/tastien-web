@@ -1,0 +1,43 @@
+---
+description: Coding conventions for files, directories, components, hooks, functions, variables, types, exports, and TypeScript/React code style.
+alwaysApply: false
+---
+
+# Coding Conventions
+
+## Code Style
+
+- Use concise semantic names. Comment non-obvious decisions, constraints and exceptional behavior.
+- Use the `@/` path alias for imports across modules.
+- With React Compiler enabled, use manual memoization only for a demonstrated need.
+
+## Naming
+
+- `PascalCase`: React components, component directories, classes, types, interfaces, enums.
+- `camelCase`: functions, variables, object properties, parameters.
+- Feature / non-component directories: `kebab-case` (`cooperation-manage`, `role-menus`).
+- Hooks `useXxx`; event handlers `handleXxx`; callback props `onXxx`.
+- Booleans: `is` / `has` / `can` / `should` prefixes where appropriate.
+- `UPPER_SNAKE_CASE` only for module-level fixed config / invariants.
+- Do not prefix types with `I` or `T`; generic params may be `T`, `TData`, `TResponse`, `TItem`.
+
+## Files and Exports
+
+- Component directories: `PascalCase` + `index.tsx` entry (`src/components/FormPro/`).
+- Standalone React component modules: `PascalCase` (`Detail.tsx`, `FormModal.tsx`).
+- Non-component modules: `kebab-case` (`api.ts`, `queries.ts`, `menu-utils.ts`, `ui-store.ts`).
+- Hooks `useXxx.ts(x)`; stores `xxx-store.ts`; Feature APIs `api.ts`; queries `queries.ts`; CSS Modules `*.module.css` colocated with the owner.
+- **`APP_MODULES` pages**: `export default function XxxPage`.
+- **Shared components, hooks, utils, stores**: named exports. Default export only when required by the page/module loader convention.
+
+## React and TypeScript
+
+- Prefer `function` for page / component declarations; `const` for simple helpers and inline callbacks.
+- Infer obvious local types; add explicit types at public boundaries or when inference is unclear.
+- Define types only for real contracts or reuse; keep small Props types next to the component.
+- Prefer `type`; use `interface` only when merging / interface semantics are needed.
+- Avoid `any`; prefer precise types, `unknown`, or generics.
+- Keep Props focused; avoid overly broad configurable surfaces.
+- Use function components and follow the Rules of Hooks. Derive values during render; reserve effects for external synchronization.
+- Narrow unknown inputs before use. Prefer simple types and `satisfies` to unsafe casts or complex generic machinery.
+- Investigate repeated requests, waterfalls and unnecessary renders before optimizing.

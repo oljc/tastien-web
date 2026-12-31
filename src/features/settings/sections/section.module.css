@@ -1,0 +1,26 @@
+.details {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 24px;
+	margin: 0;
+}
+.details dt {
+	font-weight: 500;
+}
+.details dd {
+	margin: 0;
+	color: var(--ant-color-text-secondary);
+	text-align: end;
+	overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+	.details {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 4px;
+	}
+	.details dd {
+		text-align: start;
+		margin-block-end: 12px;
+	}
+}

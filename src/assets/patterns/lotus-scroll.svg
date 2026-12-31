@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="332" viewBox="0 0 440 332">
+  <title>缠枝莲纹</title>
+  <!-- 取意故宫博物院藏明永乐青花缠枝莲纹碗的外壁纹饰。 -->
+  <defs>
+    <g id="petals">
+      <path d="M0 0Q-30 5-43-21Q-33-17-26-19M-8-5Q-32-13-33-39Q-24-32-15-31M-11-17Q-25-34-17-49Q-8-39-4-37M0-2Q-22-6-23-29Q-6-24 0-2"/>
+      <path d="M-7-2Q-25 8-46-6Q-38-8-35-12M-3 1Q-12 12-29 7Q-20 6-17 1"/>
+      <path fill="black" stroke="none" d="M-7-7Q-17-12-19-23Q-11-18-7-7M-17-6Q-29-7-36-16Q-27-15-17-6M-19-24Q-26-28-29-33Q-23-31-19-24"/>
+    </g>
+    <g id="lotus">
+      <path d="M-11-21Q-14-39 0-56Q14-39 11-21M-6-15Q-13-30 0-40Q13-30 6-15M0-2Q-12-17 0-28Q12-17 0-2"/>
+      <use href="#petals"/><use href="#petals" transform="scale(-1 1)"/>
+      <path fill="black" d="M0-9Q-4-17 0-22Q4-17 0-9M-5 4Q0 12 5 4Z"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 0C13-26 31-21 45-28Q37-16 26-14Q30-12 34-13Q29-6 16-6Q19-4 22-4Q15 0 0 0ZM1 0Q11-12 32-20"/>
+      <path fill="black" stroke="none" d="M0 0Q12-14 27-17Q13-10 10-4Z"/>
+    </g>
+    <g id="vine">
+      <path stroke-width="1.65" d="M0 0C55-58 127-48 183 0S303 68 356 43Q405 37 440 0"/>
+      <path d="M29-23C75-49 134-10 103 27C84 50 42 34 54 10C61-5 83 0 78 11Q75 18 68 14M159-18C215 13 259-30 233-50C216-64 195-39 213-35M273 48C226 38 259-22 295-1C319 13 302 32 291 22"/>
+      <path d="M315 49Q354 42 351-5"/>
+      <use href="#lotus" transform="translate(351 -5) rotate(12) scale(.84)"/>
+      <use href="#leaf" transform="translate(121 -31) rotate(-17)"/>
+      <use href="#leaf" transform="translate(167 -12) rotate(87) scale(.88)"/>
+      <use href="#leaf" transform="translate(62 34) rotate(35) scale(-.9 .9)"/>
+      <use href="#leaf" transform="translate(113 10) rotate(111) scale(.95 -.95)"/>
+      <use href="#leaf" transform="translate(241 -33) rotate(-6) scale(.88)"/>
+      <use href="#leaf" transform="translate(222 28) rotate(27) scale(-.91 .91)"/>
+      <use href="#leaf" transform="translate(393 33) rotate(-84) scale(.8)"/>
+      <path d="M283-25Q300-49 328-46Q308-43 303-29Q292-34 283-25Z" fill="black" opacity=".65"/>
+    </g>
+  </defs>
+  <g stroke="black" stroke-width="1.35" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#vine" transform="translate(0 76)"/>
+    <use href="#vine" transform="translate(440 241) scale(-1 .93)" opacity=".78"/>
+  </g>
+</svg>

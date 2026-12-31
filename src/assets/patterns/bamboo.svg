@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560">
+  <title>疏竹纹</title>
+  <defs><g id="spray">
+    <path fill="none" stroke="black" stroke-width="1.25" d="M0 0Q36-22 113-9M27-12Q37-21 44-33M54-14Q79-30 92-30M80-13Q95-6 102 6M107-10Q121-13 128-19"/>
+    <path d="M44-33Q51-56 79-66Q60-43 44-33M36-21Q26-41 34-59Q39-33 36-21M54-14Q88-11 99 32Q77 2 54-14M92-30Q115-49 144-42Q115-40 92-30M102 6Q118 9 124 42Q108 25 102 6M111-9Q143-16 169 11Q135-5 111-9"/>
+    <path opacity=".63" d="M26-12Q9-4 12 32Q23 8 26-12M77-23Q92-60 119-63Q94-46 77-23M128-19Q154-42 180-32Q151-29 128-19M88-10Q129 1 145 31Q116 6 88-10"/>
+  </g></defs>
+  <use href="#spray" transform="translate(32 63) rotate(23) scale(.86)"/>
+  <use href="#spray" transform="translate(467 74) rotate(-14) scale(-.8 .85)" opacity=".58"/>
+  <use href="#spray" transform="translate(258 253) rotate(-14) scale(-1.22 1.08)" opacity=".68"/>
+  <use href="#spray" transform="translate(208 266) rotate(32) scale(.62)" opacity=".9"/>
+  <use href="#spray" transform="translate(487 352) rotate(52) scale(-.75 .75)" opacity=".86"/>
+  <use href="#spray" transform="translate(42 488) rotate(-19) scale(.68)" opacity=".52"/>
+  <use href="#spray" transform="translate(290 442) rotate(24) scale(1.06)"/>
+  <use href="#spray" transform="translate(581 86) rotate(-6) scale(.86)" opacity=".55"/>
+  <use href="#spray" transform="translate(953 62) rotate(-26) scale(-1.04 .98)" opacity=".93"/>
+  <use href="#spray" transform="translate(892 98) rotate(15) scale(-.53 .63)" opacity=".75"/>
+  <use href="#spray" transform="translate(676 336) rotate(-28) scale(1.11)" opacity=".79"/>
+  <use href="#spray" transform="translate(632 279) rotate(57) scale(-.58 .69)" opacity=".56"/>
+  <use href="#spray" transform="translate(1046 389) rotate(10) scale(-.86 .94)"/>
+  <use href="#spray" transform="translate(735 477) rotate(13) scale(.7)" opacity=".6"/>
+</svg>

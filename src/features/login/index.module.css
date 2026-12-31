@@ -1,0 +1,60 @@
+.page {
+	display: grid;
+	min-height: 100dvh;
+	place-items: safe center;
+	padding: var(--ant-padding-md);
+	background: radial-gradient(ellipse at 50% 0%, var(--ant-color-bg-container), transparent 72%)
+		var(--ant-color-bg-layout);
+}
+
+.card {
+	width: min(100%, 372px);
+	padding-block: 45px 37px;
+	padding-inline: 33px;
+	border-radius: calc(2 * var(--ant-border-radius-lg));
+	background: color-mix(in srgb, var(--ant-color-bg-container) 80%, transparent);
+	box-shadow: 0 14px 48px color-mix(in srgb, var(--ant-color-bg-mask) 16%, transparent);
+	backdrop-filter: blur(6px);
+}
+
+.auth {
+	block-size: calc(10 * var(--ant-control-height));
+	margin-inline: calc(-1 * var(--ant-padding-xxs));
+	padding-inline: var(--ant-padding-xxs);
+	padding-block-end: var(--ant-padding-xxs);
+	overflow-y: auto;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	.card {
+		background: var(--ant-color-bg-container);
+		backdrop-filter: none;
+	}
+}
+
+.brand {
+	display: grid;
+	justify-items: center;
+	gap: var(--ant-margin-sm);
+	margin-bottom: var(--ant-margin-lg);
+	text-align: center;
+}
+
+.brandTitle:global(.ant-typography) {
+	margin: 0;
+	font-size: var(--ant-font-size-heading-4);
+	line-height: var(--ant-line-height-heading-4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.card:has(button[data-state="success"]) {
+		animation: login-leave 260ms var(--ant-motion-ease-in-out) 340ms both;
+	}
+
+	@keyframes login-leave {
+		to {
+			opacity: 0;
+			transform: translateY(-6px);
+		}
+	}
+}

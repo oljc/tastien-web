@@ -1,0 +1,112 @@
+.bone {
+	display: block;
+	height: 12px;
+	border-radius: 6px;
+	background: var(--ant-color-fill-secondary);
+	position: relative;
+	overflow: hidden;
+}
+
+.bone::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	transform: translateX(-100%);
+	background: linear-gradient(90deg, transparent, var(--ant-color-bg-container), transparent);
+	animation: content-skeleton 1.4s ease-in-out infinite;
+}
+
+.page {
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	padding: 16px 20px;
+	background: var(--ant-color-bg-container);
+	border-radius: 8px;
+	overflow: hidden;
+}
+
+.title {
+	width: 128px;
+	height: 22px;
+}
+
+.filters {
+	display: flex;
+	gap: 12px;
+}
+
+.filter {
+	width: 160px;
+	height: 32px;
+	border-radius: 8px;
+}
+
+.filterShort {
+	width: 72px;
+	height: 32px;
+	border-radius: 8px;
+}
+
+.table {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding-top: 8px;
+}
+
+.row {
+	height: 16px;
+}
+
+.row:nth-child(3n + 2) {
+	width: 86%;
+}
+
+.row:nth-child(3n) {
+	width: 64%;
+}
+
+.sider {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	flex: 1;
+	min-height: 0;
+	padding: 12px;
+}
+
+.siderItem {
+	height: 36px;
+	border-radius: 8px;
+}
+
+.siderItem:nth-child(odd) {
+	width: 100%;
+}
+
+.siderItem:nth-child(even) {
+	width: 72%;
+}
+
+.siderDot {
+	width: 36px;
+	height: 36px;
+	margin-inline: auto;
+	border-radius: 8px;
+}
+
+@keyframes content-skeleton {
+	100% {
+		transform: translateX(100%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bone::after {
+		animation: none;
+	}
+}

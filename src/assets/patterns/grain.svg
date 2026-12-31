@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160">
+<title>细颗粒</title>
+  <filter id="grain">
+    <feTurbulence type="fractalNoise" baseFrequency=".62" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer>
+      <feFuncR type="linear" slope="6.5" intercept="-4"/>
+      <feFuncG type="linear" slope="6.5" intercept="-4"/>
+      <feFuncB type="linear" slope="6.5" intercept="-4"/>
+      <feFuncA type="linear" slope="0" intercept="1"/>
+    </feComponentTransfer>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#grain)"/>
+</svg>

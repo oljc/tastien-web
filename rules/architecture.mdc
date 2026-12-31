@@ -1,0 +1,20 @@
+---
+description: 页面注册、菜单权限、模块边界和状态归属
+alwaysApply: false
+---
+
+# 模块与数据流
+
+## 页面与菜单
+
+- 入口 `src/main.tsx`，应用配置、主题和 providers 位于 `src/app`。登录与错误页由 `src/app/router.tsx` 声明，错误页使用命名导出。
+- 新业务页参考 `src/features/home/index.tsx`，在 `src/app/modules.ts` 注册懒加载模块。核对菜单 component、路径和权限，不为动态页面再写固定路由。
+- 排查菜单与路由时按需追踪 `src/app/menus.ts`（转换）、`src/app/permissions.ts`（可见性）、`src/app/menu-utils.ts`（匹配）、`src/layouts/DynamicPage/index.tsx`（渲染）。分别验证授权进入、无权限及路径未匹配的行为。
+- 布局、登录守卫、侧栏与多标签在 `src/layouts`。优先按页面分包，普通组件懒加载须有实际收益。
+
+## 职责边界
+
+- 业务域归 `src/features`。组件、资源、类型、请求和查询就近放置，复杂后再拆子目录。登录页面在 `src/features/login`，登录和账号安全共用的认证表单及验证码组件在 `src/features/auth`。认证流程请求在 `src/auth`，会话与当前用户查询在 `src/session`。
+- `src/api/client.ts` 只承载通用 HTTP 能力。共享契约在 `src/types`，通用校验在 `src/utils/schemas.ts`。共享工具不依赖业务，菜单和路由逻辑留在应用层。
+- 跨域复用后再提取至 `src/components` 或 `src/hooks`。通用组件避免依赖业务页面和应用路由。
+- 服务端数据用 TanStack Query，跨页客户端状态用 `src/stores` 中的 Zustand。局部状态留在组件内，可分享的筛选条件优先放入 URL。

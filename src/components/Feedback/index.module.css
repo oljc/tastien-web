@@ -1,0 +1,411 @@
+.feedback {
+	--radius: 24px;
+	--limit: min(450px, calc(100vw - 32px));
+	--feedback-glass: rgb(252 253 255 / 54%);
+	--feedback-edge: rgb(255 255 255 / 90%);
+	--feedback-line: rgb(36 49 71 / 12%);
+	--feedback-shadow: rgb(22 36 59 / 16%);
+	position: fixed;
+	inset: calc(16px + env(safe-area-inset-top)) 0 auto;
+	z-index: 2010;
+	max-height: 65dvh;
+	overflow-anchor: none;
+	color: var(--ant-color-text);
+	font: 500 15px / 22px var(--ant-font-family);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	width: max-content;
+	max-width: var(--limit);
+	margin-inline: auto;
+	border-radius: var(--radius);
+}
+
+:where(:global(html[data-theme="dark"])) .feedback {
+	--feedback-glass: rgb(30 33 41 / 62%);
+	--feedback-edge: rgb(255 255 255 / 20%);
+	--feedback-line: rgb(0 0 0 / 22%);
+	--feedback-shadow: rgb(0 0 0 / 34%);
+}
+
+.feedback[data-scrollable] {
+	box-sizing: content-box;
+	padding-inline: 16px;
+	overflow: auto;
+	overscroll-behavior: contain;
+	scrollbar-width: none;
+}
+
+.feedback:empty {
+	pointer-events: none;
+}
+
+/* 露边只装饰折叠态，不参与消息布局或命中测试。 */
+.feedback[data-layers] {
+	--peek: 8px;
+	padding-bottom: var(--peek);
+}
+.feedback[data-layers="2"] {
+	--peek: 16px;
+}
+.feedback[data-layers]::before,
+.feedback[data-layers="2"]::after {
+	content: "";
+	position: absolute;
+	top: 8px;
+	width: 91%;
+	height: calc(100% - var(--peek));
+	pointer-events: none;
+	border-radius: var(--radius);
+	background: color-mix(in srgb, var(--feedback-glass) 88%, var(--near-tone));
+	/* 只绘制下沿，避免露边衬层降低前景胶囊的透明度。 */
+	mask-image: linear-gradient(to bottom, transparent calc(100% - 18px), #000 calc(100% - 8px));
+	box-shadow:
+		inset 0 1px 1px var(--feedback-edge),
+		0 0 0 0.65px var(--feedback-line),
+		0 6px 14px -4px var(--feedback-shadow);
+	z-index: 1;
+}
+.feedback[data-layers="2"]::after {
+	top: 16px;
+	width: 82%;
+	background: color-mix(in srgb, var(--feedback-glass) 88%, var(--far-tone));
+	z-index: 0;
+}
+
+.message {
+	--trailing-inset: 18px;
+	--block-inset: 9px;
+	--gap: 8px;
+	--icon-slot: 22px;
+	--compact-height: calc(var(--icon-slot) + 2 * var(--block-inset));
+	box-sizing: border-box;
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	gap: var(--gap);
+	flex: none;
+	max-width: var(--limit);
+	width: max-content;
+	padding: var(--block-inset) var(--trailing-inset) var(--block-inset)
+		calc(var(--block-inset) + var(--icon-slot) + var(--gap));
+	isolation: isolate;
+	overflow: clip;
+}
+
+.message[data-closable] {
+	padding-inline-end: var(--block-inset);
+}
+
+.message[data-detail] {
+	--block-inset: 12px;
+	--gap: 9px;
+	padding-bottom: 14px;
+}
+.message[data-detail] .title {
+	font-size: 15.5px;
+	font-weight: 600;
+}
+.message[data-state="stacked"] {
+	position: absolute;
+	top: 0;
+	pointer-events: none;
+}
+
+.message::before {
+	content: "";
+	border-radius: inherit;
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	margin: auto;
+	width: 100%;
+	height: 100%;
+	background:
+		radial-gradient(
+			ellipse 75px 48px at calc(var(--block-inset) + var(--icon-slot) / 2) calc(var(--compact-height) / 2),
+			color-mix(in srgb, var(--tone) 15%, transparent),
+			transparent
+		),
+		linear-gradient(154deg, rgb(255 255 255 / 7%), transparent 56%), var(--feedback-glass);
+	backdrop-filter: blur(16px) saturate(135%);
+}
+.message:not([data-state="shrinking"]),
+.message[data-state="shrinking"]::before {
+	box-shadow:
+		inset 0 1px 1px var(--feedback-edge),
+		0 0 0 0.65px var(--feedback-line),
+		0 3px 6px rgb(23 35 54 / 5%),
+		0 9px 21px -5px var(--feedback-shadow);
+}
+
+.status,
+.close {
+	display: grid;
+	place-items: center;
+	width: var(--icon-slot);
+	height: var(--icon-slot);
+}
+
+.status {
+	position: absolute;
+	left: var(--block-inset);
+	top: var(--block-inset);
+	color: var(--tone);
+	transition: color 78ms ease-out;
+	filter: drop-shadow(0 1px 5px color-mix(in srgb, var(--tone) 16%, transparent));
+}
+.progressArc {
+	transform-origin: center;
+	rotate: -90deg;
+}
+.ring[data-phase="spin"] .progressArc {
+	animation: spin 780ms linear infinite;
+}
+.previous {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	pointer-events: none;
+}
+.message[data-pending] .title {
+	visibility: hidden;
+}
+.ring[data-phase="trace"] .progressArc,
+.ring[data-phase="direct"] .progressArc {
+	r: 6px;
+	stroke-width: 12;
+}
+.ring[data-phase="trace"] .progressArc {
+	animation: spin 780ms linear infinite paused;
+	transition:
+		stroke-dashoffset 42ms ease-out,
+		r 36ms 42ms ease-out,
+		stroke-width 36ms 42ms ease-out;
+}
+.resultMark {
+	stroke-dasharray: 1;
+	animation: draw 132ms ease-out 78ms backwards;
+}
+.ring[data-phase="direct"] .resultMark {
+	animation-delay: 0ms;
+}
+@keyframes dim {
+	to {
+		opacity: 0.2;
+	}
+}
+@keyframes draw {
+	from {
+		stroke-dashoffset: 1;
+	}
+}
+@keyframes reveal {
+	from {
+		opacity: 0;
+	}
+}
+.content {
+	position: relative;
+	min-width: 0;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	text-wrap: pretty;
+	user-select: text;
+}
+.message[data-detail] .content {
+	max-width: 334px;
+}
+.description {
+	display: block;
+	margin-top: 3px;
+	font-size: 14px;
+	line-height: 22px;
+	text-wrap: pretty;
+	font-weight: 400;
+	color: var(--ant-color-text-secondary);
+}
+.tail {
+	display: inline-block;
+	max-width: 100%;
+	vertical-align: top;
+}
+.repeatCount,
+.progress {
+	color: var(--ant-color-text-secondary);
+	font-variant-numeric: tabular-nums;
+}
+.repeatCount {
+	display: inline-block;
+	margin-inline-start: 6px;
+	font-size: 12px;
+	vertical-align: top;
+}
+.progress {
+	flex: none;
+	min-width: 3em;
+	font-size: 13px;
+	text-align: end;
+}
+
+.action,
+.close {
+	position: relative;
+	cursor: pointer;
+	user-select: none;
+	touch-action: manipulation;
+}
+.action {
+	display: inline-block;
+	max-width: 100%;
+	margin-inline-start: 6px;
+	color: var(--ant-blue-6);
+	transition: color 0.13s;
+}
+.action::after {
+	content: "";
+	position: absolute;
+	inset: -4px -2px;
+}
+.action[aria-disabled] {
+	cursor: wait;
+	opacity: 0.6;
+}
+.action:hover:where(:not([aria-disabled])) {
+	color: var(--ant-blue-5);
+}
+.close::before {
+	content: "";
+	position: absolute;
+	inset: -5px;
+}
+.close {
+	flex: none;
+	transition: color 0.13s;
+	color: var(--ant-color-text-tertiary);
+}
+.action:active,
+.close:active {
+	opacity: 0.65;
+}
+.close:hover {
+	color: var(--ant-color-text);
+}
+
+/* 保持 popLayout 的退场宽度，最终仅留下居中的状态图标。 */
+.message[data-state="exiting"],
+.message[data-state="shrinking"] {
+	/* popLayout 记录的是旧容器的偏移，退场期间仍按父级的中线定位。 */
+	inset-inline: auto !important;
+	max-width: none;
+	pointer-events: none;
+}
+.message[data-state="shrinking"] {
+	overflow: visible;
+}
+.message[data-state="shrinking"]::before {
+	animation: shrink 184ms cubic-bezier(0.43, 0, 0.84, 0.56) forwards;
+}
+.message[data-state="shrinking"] .status {
+	animation: center 184ms cubic-bezier(0.43, 0, 0.84, 0.56) forwards;
+}
+.message[data-state="shrinking"] > :not(.status) {
+	animation: conceal 104ms ease-in forwards;
+}
+@keyframes shrink {
+	to {
+		width: var(--compact-height);
+		height: var(--compact-height);
+		border-radius: 50%;
+	}
+}
+@keyframes center {
+	to {
+		left: calc(50% - var(--icon-slot) / 2);
+		top: calc(50% - var(--icon-slot) / 2);
+	}
+}
+@keyframes conceal {
+	from {
+		clip-path: inset(0);
+	}
+	to {
+		opacity: 0;
+		clip-path: inset(0 50%);
+	}
+}
+@keyframes peek {
+	from {
+		opacity: 0;
+		translate: 0 -8px;
+	}
+}
+.message[data-state="stacked"] .ring .progressArc {
+	animation-play-state: paused;
+}
+@keyframes spin {
+	to {
+		rotate: 270deg;
+	}
+}
+@keyframes pulse {
+	50% {
+		scale: 1.12;
+	}
+}
+@supports not (backdrop-filter: blur(1px)) {
+	.message::before {
+		background: var(--ant-color-bg-elevated);
+	}
+}
+@media (max-width: 490px) {
+	.message {
+		--trailing-inset: 15px;
+	}
+}
+@media (max-width: 420px) {
+	.description {
+		text-wrap: balance;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.feedback[data-layers]::before,
+	.feedback[data-layers="2"]::after {
+		animation: peek 160ms ease-out backwards;
+	}
+	.description {
+		animation: reveal 115ms ease-out 74ms backwards;
+	}
+	.previous,
+	.message[data-pending] .status {
+		animation: dim 150ms ease-out forwards;
+	}
+	.title:where(:not([aria-hidden])) {
+		animation: reveal 110ms ease-out;
+	}
+	.ring[data-phase="idle"] .progressArc {
+		transition: stroke-dashoffset 230ms ease-out;
+	}
+	.repeatCount {
+		animation: pulse 175ms ease-out;
+	}
+}
+
+.feedback:focus-visible,
+.action:focus-visible,
+.close:focus-visible {
+	outline: 2px solid var(--ant-blue-6);
+	outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ring .progressArc,
+	.ring .resultMark,
+	.message .title,
+	.status {
+		animation: none !important;
+		transition: none !important;
+	}
+}

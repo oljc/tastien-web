@@ -1,0 +1,88 @@
+.intro {
+	margin-bottom: 16px;
+}
+
+.groupTitle {
+	grid-column: 1 / -1;
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	font-size: 16px;
+	margin-top: -1px;
+	background: var(--form-group-sticky-bg, var(--ant-color-bg-container));
+}
+
+.groupTitle::before {
+	content: "";
+	display: inline-block;
+	width: 3px;
+	height: 0.9em;
+	border-radius: 9999px;
+	background: var(--ant-color-primary);
+	vertical-align: -0.1em;
+	margin-right: 6px;
+}
+
+.group {
+	display: grid;
+	grid-template-columns: repeat(var(--form-columns, 2), minmax(0, 1fr));
+	gap: 16px;
+}
+
+.group + .group {
+	margin-top: 8px;
+}
+
+.cell {
+	min-width: 0;
+	margin-bottom: 0;
+	grid-column: span var(--form-span, 1);
+	/* 校验滚动时给 sticky 分组标题留出空间，避免字段被标题遮挡 */
+	scroll-margin-top: 48px;
+}
+
+.inline {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	column-gap: 20px;
+	row-gap: 12px;
+}
+
+.inline .group {
+	display: contents;
+}
+
+.inline .groupTitle {
+	position: static;
+	margin: 0;
+	background: transparent;
+}
+
+.inline .cell {
+	max-width: 100%;
+}
+
+.inline :global(.ant-form-item) {
+	margin-inline-end: 0;
+	margin-bottom: 0;
+}
+
+.inline :global(.ant-form-item-control) {
+	width: 200px;
+	max-width: 100%;
+}
+
+.inline .cellWide :global(.ant-form-item-control) {
+	width: 248px;
+}
+
+@media (max-width: 575px) {
+	.cell {
+		grid-column: 1 / -1;
+	}
+
+	.inline .cell {
+		grid-column: unset;
+	}
+}

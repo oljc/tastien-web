@@ -1,0 +1,176 @@
+.root {
+	border: 1px solid var(--ant-color-border);
+	border-radius: var(--ant-border-radius);
+	background: var(--ant-color-bg-container);
+	transition:
+		border-color 120ms var(--ease-out),
+		box-shadow 120ms var(--ease-out);
+}
+
+.root:focus-within {
+	border-color: var(--ant-color-primary);
+	box-shadow: 0 0 0 2px var(--ant-control-outline);
+}
+
+:global(.ant-form-item-has-error) .root {
+	border-color: var(--ant-color-error);
+}
+
+:global(.ant-form-item-has-error) .root:focus-within {
+	box-shadow: 0 0 0 2px var(--ant-color-error-outline);
+}
+
+.readonly,
+.readonly:focus-within {
+	border-color: transparent;
+	background: transparent;
+	box-shadow: none;
+}
+
+.toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 2px;
+	padding: 4px 6px;
+	border-bottom: 1px solid var(--ant-color-border-secondary);
+}
+
+.toolbar > :global(.ant-divider-vertical) {
+	margin-inline: 4px;
+}
+
+.headingTrigger {
+	min-width: 76px;
+	justify-content: space-between;
+}
+
+.headingTrigger :global(.anticon) {
+	font-size: 10px;
+	color: var(--ant-color-text-tertiary);
+}
+
+.glyph {
+	font-family: var(--ant-font-family-code);
+	font-size: 13px;
+	/* font-weight: var(--ant-font-weight-strong); */
+	line-height: 1;
+}
+
+.linkInput {
+	width: 240px;
+}
+
+.content {
+	display: flex;
+	flex-direction: column;
+	padding: 8px 12px;
+	cursor: text;
+}
+
+.readonly .content {
+	padding: 0;
+	cursor: auto;
+}
+
+.content :global(.tiptap) {
+	flex: 1;
+	outline: none;
+	line-height: 1.75;
+	overflow-wrap: anywhere;
+}
+
+.content :global(.tiptap) > * + * {
+	margin-top: 0.75em;
+}
+
+.content :global(.tiptap) :where(h1, h2, h3) {
+	line-height: 1.4;
+	font-weight: var(--ant-font-weight-strong);
+	color: var(--ant-color-text-heading);
+}
+
+.content :global(.tiptap) h1 {
+	font-size: var(--ant-font-size-heading-2);
+}
+
+.content :global(.tiptap) h2 {
+	font-size: var(--ant-font-size-heading-3);
+}
+
+.content :global(.tiptap) h3 {
+	font-size: var(--ant-font-size-heading-4);
+}
+
+.content :global(.tiptap) :where(ul, ol) {
+	padding-left: 1.5em;
+}
+
+.content :global(.tiptap) ul {
+	list-style: disc;
+}
+
+.content :global(.tiptap) ol {
+	list-style: decimal;
+}
+
+.content :global(.tiptap) li > * + * {
+	margin-top: 0.25em;
+}
+
+.content :global(.tiptap) blockquote {
+	padding-left: 12px;
+	border-left: 3px solid var(--ant-color-border);
+	color: var(--ant-color-text-secondary);
+}
+
+.content :global(.tiptap) a {
+	color: var(--ant-color-link);
+	text-decoration: underline;
+}
+
+.content :global(.tiptap) code {
+	padding: 0.1em 0.4em;
+	border-radius: 4px;
+	background: var(--ant-color-fill-tertiary);
+	font-family: var(--ant-font-family-code);
+	font-size: 0.9em;
+}
+
+.content :global(.tiptap) pre {
+	padding: 12px 16px;
+	border-radius: var(--ant-border-radius);
+	background: var(--ant-color-fill-quaternary);
+	overflow-x: auto;
+}
+
+.content :global(.tiptap) pre code {
+	padding: 0;
+	background: none;
+}
+
+.content :global(.tiptap) hr {
+	border: none;
+	border-top: 1px solid var(--ant-color-split);
+	margin-block: 1em;
+}
+
+.content :global(.tiptap) p:global(.is-editor-empty):first-child::before {
+	content: attr(data-placeholder);
+	float: left;
+	height: 0;
+	color: var(--ant-color-text-placeholder);
+	pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.root:not(.readonly):not(:focus-within):hover {
+		border-color: var(--ant-color-primary-hover);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.root {
+		transition: none;
+	}
+}

@@ -1,0 +1,12 @@
+---
+description: 中文界面、布局、交互、主题和可访问性
+alwaysApply: false
+---
+
+# 界面与交互
+
+- 先对照相邻页面，按主任务组织标题、操作、筛选和内容。通过对齐、间距、字号、字重、留白与对比建立层次，兼顾后台信息密度和快速扫描。
+- 使用简洁中文。图标和布局已表达的含义无需重复说明。仅图标按钮提供可访问名称；保留必要的错误提示与操作反馈。
+- 优先复用 `src/components` 的 TablePro、FilterBar、FormPro、ModalForm、VChartView。优先用 Ant Design 原生能力，先查 `src/app/theme.ts` 和组件 Token，避免大范围覆盖内部选择器。
+- 保持语义化、扁平的 DOM。局部样式使用同目录 CSS Modules；复用 `src/styles/global.css` 的 heading、subtitle、caption、strong、ellipsis、pressable 等全局类。
+- 按场景覆盖加载、空数据、错误恢复、禁用和提交中状态。避免重复提交和布局跳动。检查常用及窄屏宽度、长文本、键盘操作、焦点可见性与颜色对比。

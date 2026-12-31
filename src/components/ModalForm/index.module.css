@@ -1,0 +1,164 @@
+.header {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	column-gap: 16px;
+	font-weight: 400;
+}
+
+.titleRow {
+	grid-column: 1;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+.title {
+	overflow: hidden;
+	min-width: 0;
+	color: var(--ant-color-text-heading);
+	font-size: var(--ant-font-size-heading-5);
+	font-weight: var(--ant-font-weight-strong);
+	line-height: var(--ant-line-height-heading-5);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.statusText {
+	color: var(--ant-color-text-secondary);
+	font-size: var(--ant-font-size-sm);
+}
+
+.help {
+	display: inline-flex;
+	align-items: center;
+	flex-shrink: 0;
+	color: var(--ant-color-text-tertiary);
+	cursor: help;
+	font-size: 13px;
+	transition: color var(--ant-motion-duration-mid);
+}
+
+.help:hover {
+	color: var(--ant-color-text-secondary);
+}
+
+.description {
+	grid-column: 1;
+	overflow: hidden;
+	color: var(--ant-color-text-secondary);
+	font-size: var(--ant-font-size-sm);
+	line-height: 1.5;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.body {
+	max-height: min(70vh, 640px);
+	overflow-y: auto;
+	padding-bottom: 24px;
+	/*
+	 * macOS 叠加滚动条不吃 scrollbar-gutter。
+	 * 向右扩进 Modal body 内边距，滚动条落在空白区，不再压住表单。
+	 */
+	margin-inline-end: -16px;
+	padding-inline-end: 16px;
+	/* FormPro 分组标题吸顶背景与 Modal 内容区一致 */
+	--form-group-sticky-bg: var(--ant-color-bg-elevated);
+}
+
+/* 提交期间覆盖整个弹窗：拦截指针事件，并让文案与遮罩保持 antd 加载态的一致观感 */
+.loading {
+	position: absolute;
+	inset: 0;
+	z-index: 10;
+	display: grid;
+	place-items: center;
+	border-radius: var(--ant-border-radius-lg);
+	background: color-mix(in srgb, var(--ant-color-bg-elevated) 70%, transparent);
+	cursor: progress;
+	animation: fade-in 160ms var(--ease-out);
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.loading {
+		animation: none;
+	}
+}
+
+.headerActions {
+	grid-area: 1 / 2;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.description + .headerActions {
+	grid-row: 1 / span 2;
+}
+
+.headerExtra {
+	display: inline-flex;
+	align-items: center;
+	flex-shrink: 0;
+}
+
+.modeTag,
+.status,
+.progress {
+	flex-shrink: 0;
+}
+
+.closeBtn {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--ant-control-height);
+	height: var(--ant-control-height);
+	padding: 0;
+	border: 0;
+	border-radius: var(--ant-border-radius-sm);
+	outline: 0;
+	background: transparent;
+	color: var(--ant-color-icon);
+	font-size: var(--ant-font-size-lg);
+	line-height: 1;
+	cursor: pointer;
+	transition:
+		color var(--ant-motion-duration-mid),
+		background-color var(--ant-motion-duration-mid);
+}
+
+.closeBtn:hover {
+	color: var(--ant-color-icon-hover);
+	background-color: var(--ant-color-bg-text-hover);
+}
+
+.closeBtn:active {
+	background-color: var(--ant-color-bg-text-active);
+}
+
+.closeBtn:focus-visible {
+	outline: var(--ant-line-width-focus) solid var(--ant-color-primary-border);
+	outline-offset: 1px;
+	transition:
+		outline-offset 0s,
+		outline 0s;
+}
+
+.closeBtn:disabled {
+	color: var(--ant-color-text-disabled);
+	cursor: not-allowed;
+}
+
+.closeBtn:disabled:hover {
+	background: transparent;
+}

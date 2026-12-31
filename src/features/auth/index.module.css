@@ -1,0 +1,269 @@
+.title:global(.ant-typography) {
+	margin: 0 0 var(--ant-margin-md);
+	font-size: var(--ant-font-size-heading-2);
+	letter-spacing: -0.035em;
+	line-height: var(--ant-line-height-heading-2);
+}
+
+.title:global(.ant-typography)[data-reset] {
+	margin-block-end: var(--ant-margin-lg);
+	color: var(--ant-color-text-secondary);
+	font-size: var(--ant-font-size-lg);
+	font-weight: 500;
+	line-height: var(--ant-line-height-lg);
+	letter-spacing: normal;
+	text-align: center;
+}
+
+.tabs {
+	margin-bottom: var(--ant-margin-lg);
+}
+
+.form {
+	margin-top: var(--ant-margin-sm);
+}
+
+.tabs + .form {
+	margin-top: 0;
+}
+
+.fields {
+	display: flow-root;
+}
+
+.fields > :global(.ant-form-item) {
+	margin-bottom: var(--ant-margin-md);
+}
+
+.fields[data-login-fields] {
+	min-block-size: calc(3 * var(--ant-control-height) + 2 * var(--ant-margin-md));
+}
+
+.fields[data-login-fields] > :global(.ant-form-item):last-child {
+	margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.fields[data-login-fields] {
+		animation: login-fields-in var(--ant-motion-duration-mid) var(--ant-motion-ease-out);
+	}
+}
+
+@keyframes login-fields-in {
+	from {
+		opacity: 0.72;
+	}
+}
+
+.captchaSlot {
+	--captcha-height: calc(var(--ant-control-height) - 2 * var(--ant-line-width));
+
+	position: relative;
+	display: inline-block;
+	inline-size: calc(3 * var(--captcha-height));
+	block-size: calc(var(--ant-font-size) * var(--ant-line-height));
+}
+
+.captchaButton:global(.ant-btn) {
+	position: absolute;
+	inset-inline: 0;
+	inset-block-start: 50%;
+	inline-size: 100%;
+	block-size: var(--captcha-height);
+	overflow: hidden;
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
+	transform: translateY(-50%);
+}
+
+.captchaImage {
+	display: grid;
+	position: relative;
+	align-items: center;
+	justify-items: center;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+
+.captchaImage > * {
+	grid-area: 1 / 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.captchaImage {
+		transition: transform 130ms var(--ant-motion-ease-out);
+	}
+
+	.captchaButton[aria-disabled="false"]:active .captchaImage {
+		transform: scale(0.965);
+		transition: transform 90ms var(--ant-motion-ease-out);
+	}
+}
+
+.captchaImage img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: filter var(--ant-motion-duration-fast) var(--ant-motion-ease-in-out);
+}
+
+.captchaImage canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.captchaImage canvas[hidden] {
+	display: none;
+}
+
+.captchaImage:has(canvas:not([hidden])) > :not(canvas) {
+	visibility: hidden;
+}
+
+.captchaImage[data-muted] img {
+	filter: opacity(0.27);
+}
+
+.captchaRetry {
+	color: var(--ant-color-text);
+	font-size: var(--ant-font-size-sm);
+}
+
+.agreement {
+	margin-block: var(--ant-margin-md) var(--ant-margin-lg);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--ant-margin-xs);
+}
+
+.forgot {
+	margin-inline-start: auto;
+	white-space: nowrap;
+}
+
+.agreementRow {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.submit:global(.ant-btn) {
+	--login-result-foreground: var(--ant-color-text);
+	display: flex;
+	width: 100%;
+	margin-inline: auto;
+	min-width: 0;
+	overflow: hidden;
+	transition:
+		width 200ms cubic-bezier(0.3, 0.8, 0.3, 1),
+		border-radius 200ms cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+.submit[aria-disabled="true"] {
+	cursor: default;
+}
+
+.submit:global(.ant-btn):not([data-state="idle"], [data-state="expanding"]) {
+	width: var(--ant-control-height);
+	padding-inline: 0;
+	border-radius: var(--ant-control-height);
+}
+
+.submit:global(.ant-btn)[data-state="success"] {
+	--result-color: var(--ant-color-success);
+}
+
+.submit:global(.ant-btn)[data-state="failure"] {
+	--result-color: var(--ant-color-error);
+}
+
+.submit:global(.ant-btn)[data-state]:is([data-state="success"], [data-state="failure"]) {
+	background: var(--result-color);
+	border-color: var(--result-color);
+	color: var(--login-result-foreground);
+}
+
+:global(html[data-theme="dark"]) .submit:global(.ant-btn) {
+	--login-result-foreground: var(--ant-color-bg-container);
+}
+
+.submitLabel {
+	display: block;
+	white-space: nowrap;
+	opacity: 1;
+	transition: opacity 100ms ease;
+}
+
+.submit[data-state="shrinking"] .submitLabel {
+	opacity: 0;
+}
+
+.submit[data-state="expanding"] .submitLabel {
+	animation: submit-label-in 100ms ease 100ms both;
+}
+
+@keyframes submit-label-in {
+	from {
+		opacity: 0;
+	}
+}
+
+.spinner {
+	display: block;
+	box-sizing: border-box;
+	width: 1em;
+	height: 1em;
+	border: 1.5px solid currentColor;
+	border-inline-end-color: transparent;
+	border-radius: 50%;
+	animation: submit-spin 650ms linear infinite;
+}
+
+@keyframes submit-spin {
+	to {
+		transform: rotate(1turn);
+	}
+}
+
+.links {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	margin-top: var(--ant-margin-sm);
+}
+
+.links[data-center] {
+	justify-content: center;
+}
+
+.srOnly {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.captchaImage img,
+	.submit:global(.ant-btn),
+	.submitLabel {
+		transition: none;
+	}
+
+	.submit:global(.ant-btn):not([data-state="idle"], [data-state="expanding"]) {
+		width: 100%;
+		border-radius: var(--ant-border-radius);
+	}
+
+	.spinner,
+	.submit[data-state="expanding"] .submitLabel {
+		animation: none;
+	}
+}

@@ -1,0 +1,208 @@
+.root {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	overflow: auto;
+}
+
+.rootFullscreen {
+	position: fixed;
+	inset: 0;
+	z-index: 900;
+	padding: 16px 20px;
+	background: var(--ant-color-bg-container);
+}
+
+.toolbar {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	min-height: 32px;
+	margin-bottom: 8px;
+	flex-shrink: 0;
+}
+
+.toolbarLeft {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	flex: auto;
+	gap: 8px;
+	min-width: 0;
+}
+
+.tableFill,
+.tableFill > :global(.ant-spin),
+.tableFill > :global(.ant-spin) > :global(.ant-spin-container),
+.tableFill :global(.ant-spin-container) > :global(.ant-table),
+.section {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 0;
+}
+
+.section {
+	overflow: clip;
+}
+
+.section > :global(.ant-table-header),
+.tableFill :global(.ant-table-pagination) {
+	flex: none;
+}
+
+/* 极矮容器由外层滚动，避免表头、数据和分页互相覆盖。 */
+.tableFill {
+	min-height: 12rem;
+}
+
+.section > :global(.ant-table-body) {
+	flex: 1 1 auto;
+}
+
+.actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	margin-left: auto;
+}
+
+.actionBtn {
+	width: 32px;
+	height: 32px;
+	color: var(--ant-color-text-secondary);
+}
+
+.actionBtnActive {
+	color: var(--ant-color-primary) !important;
+	background: var(--ant-color-primary-bg) !important;
+}
+
+.spin {
+	animation: tp-spin 0.7s linear infinite;
+}
+
+.panel {
+	width: 252px;
+}
+
+.panelHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 4px;
+}
+
+.panelTitle {
+	min-width: 0;
+}
+
+.panelHint {
+	margin-bottom: 8px;
+}
+
+.list {
+	display: flex;
+	flex-direction: column;
+	max-height: min(52vh, 360px);
+	overflow: auto;
+	margin: 0 -4px;
+	padding: 0 4px;
+}
+
+.item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 6px;
+	border-radius: 6px;
+	user-select: none;
+}
+
+.itemDragging {
+	opacity: 0.38;
+}
+
+.list:has(.itemDragging) {
+	cursor: grabbing;
+}
+
+.list:has(.itemDragging) .item {
+	pointer-events: none;
+}
+
+.handle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 22px;
+	color: var(--ant-color-text-quaternary);
+	cursor: grab;
+	flex-shrink: 0;
+	touch-action: none;
+}
+
+.handle:active,
+.itemDragging .handle {
+	cursor: grabbing;
+}
+
+.handle svg {
+	pointer-events: none;
+}
+
+.handleLocked {
+	cursor: default;
+	opacity: 0.35;
+	pointer-events: none;
+}
+
+.colCheck {
+	flex: 1;
+	min-width: 0;
+}
+
+.label {
+	min-width: 0;
+}
+
+.pin {
+	flex-shrink: 0;
+}
+
+.exportScope {
+	gap: 4px;
+}
+
+.exportFoot {
+	justify-content: flex-end;
+	margin-top: 4px;
+}
+
+@keyframes tp-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.item:hover {
+		background: var(--ant-color-fill-tertiary);
+	}
+
+	.handle:hover {
+		color: var(--ant-color-text-secondary);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.spin {
+		animation: none;
+	}
+}

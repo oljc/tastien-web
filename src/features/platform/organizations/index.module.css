@@ -1,0 +1,406 @@
+.name,
+.twig button,
+.roleChip button,
+.roleStar {
+	font: inherit;
+	border: 0;
+	background: none;
+	cursor: pointer;
+	color: inherit;
+	padding: 0;
+}
+.layout {
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	grid-template-rows: minmax(0, 1fr);
+	display: grid;
+	grid-template-columns: clamp(208px, 19vw, 250px) minmax(0, 1fr);
+	gap: 7px;
+	background: var(--shell-base);
+	color: var(--ant-color-text);
+}
+.panel,
+.sidebar,
+.scroll {
+	min-height: 0;
+	min-width: 0;
+}
+.sidebar,
+.panel {
+	display: flex;
+	flex-direction: column;
+	background: var(--ant-color-bg-container);
+	border-radius: var(--shell-radius, 9px);
+}
+.sidebar {
+	height: 100%;
+	padding: 20px 14px 12px;
+	gap: 16px;
+}
+.panel {
+	padding: 22px 26px 10px;
+}
+.line,
+.toolbar,
+.profile h3 {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+.line strong {
+	font-size: 16px;
+}
+.layout small,
+.profile small {
+	color: var(--ant-color-text-secondary);
+	font-size: var(--ant-font-size-sm);
+	font-weight: 400;
+}
+.scroll {
+	overflow: auto;
+	flex: 1;
+}
+.sidebar :global(.ant-tree) {
+	background: transparent;
+}
+.sidebar :global(.ant-tree) :global(.ant-tree-treenode) {
+	padding: 0 4px;
+	align-items: center;
+	border-radius: 6px;
+}
+.sidebar :global(.ant-tree-treenode):hover {
+	background: var(--ant-color-fill-secondary);
+}
+.sidebar :global(.ant-tree-treenode-selected) {
+	background: var(--ant-color-primary-bg) !important;
+	color: var(--ant-color-primary-text);
+}
+.sidebar :global(.ant-tree) :global(.ant-tree-node-content-wrapper) {
+	min-width: 0;
+	padding-inline: 2px;
+	background: transparent !important;
+}
+.sidebar :global(.ant-tree-switcher) {
+	display: grid;
+	place-items: center;
+	color: var(--ant-color-text-secondary);
+}
+.sidebar :global(.ant-tree-switcher) :global(.anticon) {
+	transform: none !important;
+	font-size: 14px;
+}
+.twig {
+	display: flex;
+	gap: 7px;
+	align-items: center;
+	height: 34px;
+}
+.twig > span:nth-child(2) {
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	overflow: hidden;
+}
+
+:global(.ant-tree-treenode-selected) .twig {
+	font-weight: 550;
+}
+.twig button {
+	margin-inline-start: auto;
+	line-height: 24px;
+	min-width: 22px;
+	opacity: 0;
+}
+.twig:where(:hover, :focus-within) button {
+	opacity: 1;
+}
+.title,
+.meta,
+.person {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.title h2 {
+	overflow-wrap: anywhere;
+	font-size: 21px;
+	margin: 0;
+	letter-spacing: -0.4px;
+}
+.title :global(.ant-btn),
+.panel :global(.ant-table-cell) :global(.ant-btn-text) {
+	color: var(--ant-color-text-secondary);
+}
+.meta {
+	font-size: 13px;
+	color: var(--ant-color-text-secondary);
+	margin: 6px 0 5px;
+	gap: 7px;
+}
+.meta code {
+	overflow-wrap: anywhere;
+	font-size: var(--ant-font-size-sm);
+}
+.meta i {
+	border-inline-start: 1px solid var(--ant-color-split);
+	height: 13px;
+	margin: 0 5px;
+}
+.panel :global(.ant-tabs-nav) {
+	margin-bottom: 0;
+}
+.toolbar {
+	flex-wrap: wrap;
+	padding: 16px 0;
+	justify-content: start;
+	gap: 10px;
+}
+.toolbar :global(.ant-input-affix-wrapper) {
+	width: 250px;
+	max-width: 100%;
+}
+.toolbar :global(.ant-select) {
+	width: 122px;
+}
+.toolbar > button:where(:first-of-type) {
+	margin-inline-start: auto;
+}
+.name {
+	text-align: start;
+}
+.person small,
+.panel td small {
+	display: block;
+	font-size: var(--ant-font-size-sm);
+	line-height: 18px;
+	margin-top: 2px;
+}
+.person b {
+	font-weight: 550;
+}
+.name:hover,
+.name:hover b {
+	color: var(--ant-color-primary);
+}
+.person :global(.ant-avatar) {
+	background: #edf1f7;
+	color: #4d6481;
+	font-size: var(--ant-font-size-sm);
+}
+.panel :global(.ant-table-row):nth-child(3n + 2) :global(.ant-avatar) {
+	background: #eaf4f1;
+	color: #43716c;
+}
+.panel :global(.ant-table-row):nth-child(3n + 3) :global(.ant-avatar) {
+	background: #f0eef6;
+	color: #635978;
+}
+.panel td :global(.ant-tag) {
+	font-size: 11px;
+	line-height: 17px;
+	padding-inline: 4px;
+	color: var(--ant-color-text-secondary);
+}
+.panel :global(.ant-table-row) :global(.ant-space) {
+	opacity: 0;
+}
+.panel :global(.ant-table-row):is(:hover, :focus-within) :global(.ant-space) {
+	opacity: 1;
+}
+.mobile {
+	display: none;
+}
+.profile h3 {
+	font-size: 15px;
+	margin: 20px 0 12px;
+	border-top: 1px solid var(--ant-color-border-secondary);
+	padding-top: 16px;
+}
+.post .line {
+	margin-bottom: 6px;
+}
+:global(.ant-drawer-body) .sidebar {
+	border: 0;
+	background: var(--ant-color-bg-container);
+	padding: 0;
+}
+@media (hover: none) {
+	.twig button,
+	.panel :global(.ant-table-row) :global(.ant-space) {
+		opacity: 1;
+	}
+}
+@media (max-width: 860px) {
+	.layout > .sidebar {
+		display: none;
+	}
+	.mobile {
+		display: inline-flex;
+	}
+	.layout {
+		display: block;
+	}
+	.panel {
+		height: 100%;
+		padding: 14px;
+		border-radius: 8px;
+	}
+	.toolbar :global(.ant-input-affix-wrapper) {
+		width: 100%;
+	}
+	.panel header .line {
+		flex-wrap: wrap;
+	}
+	.panel :global(.ant-tabs-tab) + :global(.ant-tabs-tab) {
+		margin-inline-start: 16px;
+	}
+	.title h2 {
+		font-size: 18px;
+	}
+}
+.sidebar :global(.ant-tree) :global(.ant-tree-indent-unit) {
+	width: 14px;
+}
+.sidebar :global(.ant-tree) :global(.ant-tree-switcher) {
+	width: 20px;
+	flex: none;
+}
+.sidebar :global(.ant-tree) :global(.ant-tree-switcher) :global(.anticon) svg {
+	height: 14px;
+	width: 14px;
+}
+.panel :global(.ant-table-small) :global(.ant-table-tbody) > tr > td {
+	padding: 8px 12px;
+}
+.panel :global(.ant-table-small) :global(.ant-table-thead) > tr > th {
+	padding: 10px 12px;
+}
+.panel :global(.ant-table-small) td :global(.ant-space) {
+	display: inline-flex;
+}
+
+.memberRoles {
+	width: 100%;
+}
+.roleChips,
+.roleChip,
+.roleChoice {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+}
+.roleChips {
+	flex-wrap: wrap;
+	vertical-align: middle;
+}
+.roleChip {
+	background: var(--ant-color-fill-tertiary);
+	color: var(--ant-color-text-secondary);
+	padding: 1px 7px;
+	border-radius: 5px;
+	font-size: var(--ant-font-size-sm);
+	line-height: 20px;
+	white-space: nowrap;
+}
+.roleChip[data-primary="true"] {
+	background: var(--ant-color-info-bg);
+	color: var(--ant-color-info-text);
+	font-weight: 500;
+}
+.roleChip button {
+	font: inherit;
+	color: inherit;
+	line-height: inherit;
+}
+.roleChip button + button {
+	font-size: 10px;
+	opacity: 0.75;
+}
+.name:focus-visible,
+:is(.twig, .roleChip) button:focus-visible,
+:where(.roleStar):focus-visible {
+	outline: 2px solid var(--ant-color-primary);
+	outline-offset: 2px;
+}
+.roleChip button + button:hover {
+	opacity: 1;
+}
+.memberRoles .roleChip {
+	margin: 2px 4px 2px 0;
+	font-size: 13px;
+	line-height: 20px;
+}
+.roleChoice {
+	width: 100%;
+	justify-content: space-between;
+	min-height: 26px;
+}
+.roleStar {
+	color: var(--ant-color-text-secondary);
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 25px;
+	border-radius: 4px;
+}
+.roleStar:hover,
+.roleStar[aria-pressed="true"] {
+	color: var(--ant-color-info-text);
+}
+.roleStar:hover {
+	background: var(--ant-color-info-bg-hover);
+}
+.roleChoices:global(.ant-select-dropdown)
+	:global(.ant-select-item-option):global(.ant-select-item-option-selected):not(
+		:global(.ant-select-item-option-disabled)
+	) {
+	background: var(--ant-color-fill-quaternary);
+	color: var(--ant-color-text);
+	font-weight: 500;
+}
+.roleChoices:global(.ant-select-dropdown)
+	:global(.ant-select-item-option):global(.ant-select-item-option-active):not(
+		:global(.ant-select-item-option-disabled)
+	) {
+	background: var(--ant-color-fill-secondary);
+	color: var(--ant-color-text);
+}
+.roleChoices:global(.ant-select-dropdown)
+	:global(.ant-select-item-option):global(.ant-select-item-option-selected):has(.roleStar[aria-pressed="true"]) {
+	background: var(--ant-color-info-bg);
+	color: var(--ant-color-info-text);
+}
+.roleChoices:global(.ant-select-dropdown) :global(.ant-select-item-option-active):has(.roleStar[aria-pressed="true"]) {
+	box-shadow: inset 0 0 0 1px var(--ant-color-info-border);
+}
+
+.title,
+.meta {
+	flex-wrap: wrap;
+}
+
+.twig[data-disabled="true"] {
+	color: var(--ant-color-text-disabled);
+}
+.panel :global(.ant-tabs) {
+	flex-shrink: 0;
+}
+.profile .post {
+	padding-block: 8px;
+}
+.profile .post small {
+	display: block;
+	margin: 5px 0;
+}
+
+.panel :global(.ant-table-small) td :global(.ant-space) button {
+	height: 24px;
+}
+.srOnly {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}

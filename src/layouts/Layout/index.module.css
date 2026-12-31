@@ -1,0 +1,100 @@
+.layout {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	--shell-accent: var(--ant-color-primary);
+	--shell-radius: 9px;
+	--shell-gap: 8px;
+	--shell-hover: color-mix(in srgb, var(--ant-color-bg-container) 44%, transparent);
+	--shell-selected: color-mix(in srgb, var(--ant-color-bg-container) 82%, transparent);
+	display: flex;
+	flex-direction: column;
+	height: 100dvh;
+}
+@supports (color: oklch(from red l c h)) {
+	.layout {
+		--shell-accent: oklch(from var(--ant-color-primary) min(l, 0.56) c h);
+	}
+}
+:global(html[data-theme="dark"]) .layout {
+	--shell-accent: color-mix(in srgb, var(--ant-color-primary) 64%, var(--ant-color-text-base));
+	--shell-hover: var(--ant-color-fill-quaternary);
+	--shell-selected: var(--ant-color-fill-tertiary);
+}
+.siderPanel::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	pointer-events: none;
+	bottom: 18px;
+	left: 50%;
+	translate: -50% 0;
+	width: min(60%, 80px);
+	aspect-ratio: 1;
+	mask: var(--brand-mask);
+	background: var(--shell-accent);
+	opacity: 0.05;
+}
+.body {
+	display: grid;
+	grid-template-columns: auto 0 minmax(0, 1fr);
+	grid-template-rows: auto minmax(0, 1fr);
+	grid-template-areas:
+		"sidebar divider tabs"
+		"sidebar divider content";
+	flex: 1;
+	min-height: 0;
+	padding-inline-end: var(--shell-gap);
+	overflow: hidden;
+}
+.siderPanel {
+	position: relative;
+	isolation: isolate;
+	grid-area: sidebar;
+	min-width: 0;
+	min-height: 0;
+}
+.dragger {
+	/* 零宽轨道居中承载拖动热区，不挤占内容宽度。 */
+	grid-area: divider;
+	justify-self: center;
+	position: relative;
+	width: 10px;
+	border: 0;
+	z-index: 12;
+	cursor: col-resize;
+	touch-action: none;
+	user-select: none;
+	outline: none;
+}
+.dragger::after {
+	content: "";
+	position: absolute;
+	inset: 4px 4px;
+	background: var(--ant-color-primary);
+	opacity: 0;
+	border-radius: 2px;
+}
+.dragger:is(:hover, :focus-visible, :active)::after {
+	opacity: 0.62;
+}
+.body:has(.dragger:active) {
+	user-select: none;
+	cursor: col-resize;
+}
+.viewport {
+	grid-area: content;
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+	overflow: hidden;
+	margin-block-end: var(--shell-gap);
+	border-radius: var(--shell-radius);
+}
+[data-arc-first] + .viewport {
+	border-start-start-radius: 0;
+}
+.syncAlert {
+	flex-shrink: 0;
+}

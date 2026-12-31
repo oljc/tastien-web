@@ -1,0 +1,5 @@
+allowBuilds:
+  lefthook: true
+minimumReleaseAgeExclude:
+  - antd@6.6.4
+  - lefthook-freebsd-arm64@2.3.3

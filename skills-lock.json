@@ -1,0 +1,40 @@
+{
+	"skills": {
+		"antd": {
+			"commit": "b82d656ae100e241b4c1166b9547382656c10f43",
+			"computedHash": "5a3feb6a3530550e759edacf9e89dfc1f05a3b39c5125afeae5dad829dad66b6",
+			"skillPath": "skills/antd/SKILL.md",
+			"source": "ant-design/ant-design-cli",
+			"sourceType": "github"
+		},
+		"tanstack-query": {
+			"commit": "6f5521ecbdfbfa3d54d335eba6c8b4df0b804c03",
+			"computedHash": "b27696896a18acff7cb9099d753effb74bdf4b4339881f941fea4cca56abb1fa",
+			"skillPath": "plugins/tanstack-query/skills/tanstack-query/SKILL.md",
+			"source": "tanstack-skills/tanstack-skills",
+			"sourceType": "github"
+		},
+		"vchart-development-assistant": {
+			"commit": "6e633ae207ee594f676a0c71ae28d4cb5ee747cb",
+			"computedHash": "93cd0666a9be09ad411ba984cd5a79baeaf1e68971487d54b2a354f53e9268fc",
+			"skillPath": "skills/vchart-development-assistant/SKILL.md",
+			"source": "VisActor/VChart",
+			"sourceType": "github"
+		},
+		"vercel-composition-patterns": {
+			"commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+			"computedHash": "b65525acaa709f7565aefd21d5def822cb4169cb1e78cd0e4fef630f084ff088",
+			"skillPath": "skills/composition-patterns/SKILL.md",
+			"source": "vercel-labs/agent-skills",
+			"sourceType": "github"
+		},
+		"vercel-react-best-practices": {
+			"commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+			"computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
+			"skillPath": "skills/react-best-practices/SKILL.md",
+			"source": "vercel-labs/agent-skills",
+			"sourceType": "github"
+		}
+	},
+	"version": 2
+}

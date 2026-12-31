@@ -1,0 +1,65 @@
+{
+	"name": "tastien-web",
+	"description": "塔斯汀一体化运营平台",
+	"private": true,
+	"version": "1.0.0",
+	"type": "module",
+	"packageManager": "pnpm@12.4.1",
+	"engines": {
+		"node": ">=22.12.0",
+		"pnpm": ">=10"
+	},
+	"scripts": {
+		"dev": "vite",
+		"api:types": "node scripts/api-types.mjs",
+		"build": "tsc --noEmit && vite build",
+		"preview": "vite preview",
+		"lint": "biome lint .",
+		"lint:fix": "biome check --write --formatter-enabled=false .",
+		"format": "biome format --write .",
+		"check": "biome check .",
+		"typecheck": "tsc --noEmit",
+		"prepare": "lefthook install"
+	},
+	"dependencies": {
+		"@ant-design/icons": "^6.3.4",
+		"@tanstack/react-query": "^5.108.7",
+		"@tiptap/extension-text-align": "3.31.3",
+		"@tiptap/extensions": "^3.35.2",
+		"@tiptap/pm": "^3.35.2",
+		"@tiptap/react": "^3.35.2",
+		"@tiptap/starter-kit": "^3.35.2",
+		"@visactor/vchart": "^2.2.2",
+		"antd": "^6.7.4",
+		"axios": "^1.22.0",
+		"clsx": "^2.1.1",
+		"dayjs": "^1.11.23",
+		"es-toolkit": "^1.54.0",
+		"jose": "^6.3.1",
+		"motion": "^15.0.3",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"react-router": "^7.18.7",
+		"zod": "^4.6.7",
+		"zustand": "^5.1.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.11",
+		"@commitlint/cli": "^21.3.0",
+		"@commitlint/config-conventional": "^21.3.0",
+		"@rolldown/plugin-babel": "^0.3.2",
+		"@types/node": "^24.19.5",
+		"@types/react": "^19.3.3",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.3.1",
+		"babel-plugin-react-compiler": "^1.0.0",
+		"lefthook": "^2.3.3",
+		"typescript": "~7.0.2",
+		"vite": "^8.4.2"
+	},
+	"commitlint": {
+		"extends": [
+			"@commitlint/config-conventional"
+		]
+	}
+}

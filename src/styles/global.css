@@ -1,0 +1,261 @@
+@layer reset, antd, app;
+
+@layer reset {
+	html {
+		--brand-mask: url("../assets/brand/logo.svg") center / contain no-repeat;
+		box-sizing: border-box;
+		color-scheme: light;
+		-webkit-text-size-adjust: 100%;
+		text-size-adjust: 100%;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: inherit;
+		margin: 0;
+		padding: 0;
+	}
+
+	html,
+	body,
+	#root {
+		height: 100%;
+	}
+
+	#root {
+		isolation: isolate;
+	}
+
+	body {
+		line-height: var(--ant-line-height, 1.571);
+		font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+		color: var(--ant-color-text, rgba(0, 0, 0, 0.88));
+		background: var(--ant-color-bg-layout, #f5f5f5);
+		overflow-wrap: break-word;
+	}
+
+	html[data-theme="dark"] {
+		color-scheme: dark;
+	}
+
+	html[data-theme="dark"] body {
+		color: var(--ant-color-text, rgba(255, 255, 255, 0.85));
+		background: var(--ant-color-bg-layout, #17171a);
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-size: inherit;
+	}
+
+	ul,
+	ol {
+		list-style: none;
+	}
+
+	img,
+	svg,
+	video,
+	canvas {
+		display: block;
+		max-width: 100%;
+	}
+
+	img,
+	video {
+		height: auto;
+	}
+
+	button,
+	input,
+	textarea,
+	select {
+		font: inherit;
+		color: inherit;
+		letter-spacing: inherit;
+	}
+
+	button {
+		border: none;
+		background: none;
+		cursor: pointer;
+		appearance: none;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+}
+
+@layer app {
+	.brand-mark {
+		display: block;
+		flex: none;
+		aspect-ratio: 1;
+		background: var(--ant-color-primary);
+		mask: var(--brand-mask);
+	}
+
+	@media (forced-colors: none) {
+		::selection {
+			background-color: color-mix(in srgb, var(--ant-color-primary) 30%, var(--ant-color-bg-container));
+			color: var(--ant-color-text);
+		}
+	}
+
+	:root {
+		--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+		--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+		--duration-press: 160ms;
+	}
+
+	.heading {
+		font-size: var(--ant-font-size-lg);
+		line-height: var(--ant-line-height-lg);
+		font-weight: var(--ant-font-weight-strong);
+		color: var(--ant-color-text-heading);
+	}
+
+	.subtitle {
+		font-size: var(--ant-font-size);
+		line-height: var(--ant-line-height);
+		color: var(--ant-color-text-description);
+	}
+
+	.caption {
+		font-size: var(--ant-font-size-sm);
+		line-height: var(--ant-line-height-heading-1);
+		color: var(--ant-color-text-secondary);
+	}
+
+	.strong {
+		font-weight: var(--ant-font-weight-strong);
+		color: var(--ant-color-text);
+	}
+
+	.ellipsis {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.pressable {
+		transition: transform var(--duration-press) var(--ease-out);
+	}
+
+	.pressable:active {
+		transform: scale(0.97);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.pressable {
+			transition: none;
+		}
+
+		.pressable:active {
+			transform: none;
+		}
+	}
+
+	.ant-app {
+		min-height: 100%;
+		background: var(--ant-color-bg-layout, #f5f5f5);
+	}
+
+	.page {
+		flex: 1;
+		min-width: 0;
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+		overflow: auto;
+		background: var(--ant-color-bg-container, #fff);
+		border-radius: 8px;
+		padding: 16px 20px;
+	}
+}
+
+/* antd Alert 根节点写了 margin: 0，且样式在层外，层内规则盖不住，所以贴着上下内容。 */
+.ant-alert.ant-alert {
+	margin-bottom: 12px;
+}
+
+.ant-alert.ant-alert:last-child {
+	margin-bottom: 0;
+}
+
+/* Ant Design 组件样式位于层外，自动填充覆盖也放在层外。 */
+@media (forced-colors: none) {
+	/* 浏览器的自动填充底色带有 !important，将它裁剪到字形内。 */
+	input.ant-input:is(:autofill, :-webkit-autofill) {
+		background-clip: text;
+	}
+
+	/* 独立 input 自己绘制背景，带前后缀的输入框由外框绘制。 */
+	input.ant-input:is(.ant-input-outlined, .ant-input-filled, .ant-input-underlined):is(:autofill, :-webkit-autofill) {
+		--autofill-bg: var(--ant-color-bg-container);
+		--autofill-focus-shadow: 0 0 transparent;
+
+		box-shadow:
+			inset 0 0 0 100vmax var(--autofill-bg),
+			var(--autofill-focus-shadow);
+	}
+
+	input.ant-input-filled:is(:autofill, :-webkit-autofill) {
+		--autofill-bg: var(--ant-color-fill-tertiary);
+	}
+
+	input.ant-input-filled:is(:autofill, :-webkit-autofill):hover {
+		--autofill-bg: var(--ant-color-fill-secondary);
+	}
+
+	input.ant-input-filled.ant-input-status-error:is(:autofill, :-webkit-autofill) {
+		--autofill-bg: var(--ant-color-error-bg);
+	}
+
+	input.ant-input-filled.ant-input-status-error:is(:autofill, :-webkit-autofill):hover {
+		--autofill-bg: var(--ant-color-error-bg-hover);
+	}
+
+	input.ant-input-filled.ant-input-status-warning:is(:autofill, :-webkit-autofill) {
+		--autofill-bg: var(--ant-color-warning-bg);
+	}
+
+	input.ant-input-filled.ant-input-status-warning:is(:autofill, :-webkit-autofill):hover {
+		--autofill-bg: var(--ant-color-warning-bg-hover);
+	}
+
+	input.ant-input:is(.ant-input-outlined, .ant-input-underlined):is(:autofill, :-webkit-autofill):hover {
+		--autofill-bg: var(--ant-input-hover-bg, var(--ant-color-bg-container));
+	}
+
+	input.ant-input:is(.ant-input-outlined, .ant-input-filled, .ant-input-underlined):is(
+		:autofill,
+		:-webkit-autofill
+	):focus {
+		--autofill-bg: var(--ant-input-active-bg, var(--ant-color-bg-container));
+	}
+
+	input.ant-input-outlined:is(:autofill, :-webkit-autofill):focus {
+		--autofill-focus-shadow: var(--ant-input-active-shadow, 0 0 transparent);
+	}
+
+	input.ant-input-outlined.ant-input-status-error:is(:autofill, :-webkit-autofill):focus {
+		--autofill-focus-shadow: var(--ant-input-error-active-shadow, 0 0 transparent);
+	}
+
+	input.ant-input-outlined.ant-input-status-warning:is(:autofill, :-webkit-autofill):focus {
+		--autofill-focus-shadow: var(--ant-input-warning-active-shadow, 0 0 transparent);
+	}
+
+	input.ant-input:is(.ant-input-outlined, .ant-input-filled):is(:autofill, :-webkit-autofill):disabled {
+		--autofill-bg: var(--ant-color-bg-container-disabled);
+	}
+}

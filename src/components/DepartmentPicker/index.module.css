@@ -1,0 +1,92 @@
+.departmentPicker :global(.ant-select-prefix) {
+	color: var(--ant-color-text-secondary);
+	margin-inline-end: 5px;
+}
+.unitPopup .unitHint {
+	font-size: var(--ant-font-size-sm);
+	color: var(--ant-color-text-secondary);
+	padding: 7px 9px 9px;
+	border-bottom: 1px solid var(--ant-color-border-secondary);
+	margin-bottom: 4px;
+	display: flex;
+	gap: 7px;
+	align-items: center;
+}
+.unitPopup :global(.ant-select-tree) :global(.ant-select-tree-treenode) {
+	align-items: center;
+	padding: 0 3px;
+	border-radius: 5px;
+}
+.unitPopup :global(.ant-select-tree-indent-unit) {
+	width: 16px;
+}
+.unitPopup :global(.ant-select-tree) :global(.ant-select-tree-switcher) {
+	align-self: center;
+	display: grid;
+	place-items: center;
+}
+.unitPopup :global(.ant-select-tree-switcher) :global(.anticon) {
+	font-size: 14px;
+	color: var(--ant-color-text-secondary);
+	transform: none !important;
+}
+.unitPopup :global(.ant-select-tree-node-content-wrapper) {
+	min-width: 0;
+	flex: 1;
+}
+.unitOption {
+	display: flex;
+	gap: 9px;
+	align-items: center;
+	min-height: 33px;
+	line-height: 21px;
+	padding: 4px 7px 4px 3px;
+}
+.unitOption > div {
+	flex: 1;
+	min-width: 0;
+}
+.unitOption > div > * {
+	display: block;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+.unitOption code,
+.unitOption small {
+	color: var(--ant-color-text-secondary);
+	font-size: 11px;
+	font-weight: 400;
+}
+.unitOption > div small {
+	font-size: var(--ant-font-size-sm);
+}
+.unitOption > :global(.anticon),
+.unitOption[data-muted="true"] {
+	color: var(--ant-color-text-secondary);
+}
+.unitOption .unitCheck {
+	color: var(--ant-color-primary);
+}
+.unitPopup :global(.ant-select-tree-treenode-selected) .unitOption {
+	color: var(--ant-color-primary-text);
+}
+.unitPopup :global(.ant-select-tree-treenode-selected) {
+	background: var(--ant-color-primary-bg);
+}
+
+.unitSymbol {
+	display: inline-flex;
+	flex: 0 0 16px;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 1;
+	color: var(--ant-color-text-secondary);
+}
+:global(.ant-tree-treenode-selected) .unitSymbol,
+.unitPopup :global(.ant-select-tree-treenode-selected) .unitSymbol {
+	color: inherit;
+}

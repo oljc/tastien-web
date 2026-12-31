@@ -1,0 +1,37 @@
+[
+	{
+		"key": "organizations",
+		"name": "成员与组织",
+		"path": "/system/organizations",
+		"icon": "ApartmentOutlined",
+		"permission": "iam:organization:view"
+	},
+	{
+		"key": "menus",
+		"name": "角色与菜单",
+		"path": "/system/menus",
+		"icon": "MenuOutlined",
+		"permission": "platform:menu:view"
+	},
+	{
+		"key": "dictionaries",
+		"name": "字典管理",
+		"path": "/system/dictionaries",
+		"icon": "BookOutlined",
+		"permission": "platform:dictionary:view"
+	},
+	{
+		"key": "logs",
+		"name": "日志中心",
+		"path": "/system/logs",
+		"icon": "FileTextOutlined",
+		"permission": "platform:audit:view"
+	},
+	{
+		"key": "stores",
+		"name": "门店资料",
+		"path": "/stores",
+		"icon": "ShopOutlined",
+		"permission": "store:profile:view"
+	}
+]

@@ -1,0 +1,12 @@
+.menuScroll {
+	height: 100%;
+	overflow: auto;
+	scrollbar-width: thin;
+}
+.menuScroll :global(.ant-menu-item-selected) {
+	font-weight: var(--ant-font-weight-strong);
+}
+.menuScroll :global(.ant-menu-item-selected .anticon),
+.menuScroll :global(.ant-menu-submenu-selected > .ant-menu-submenu-title .anticon) {
+	color: var(--shell-accent);
+}

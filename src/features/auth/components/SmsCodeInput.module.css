@@ -1,0 +1,38 @@
+.send,
+.digit {
+	display: inline-grid;
+	place-items: center;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.send {
+	inline-size: calc(5em + var(--ant-padding-xxs));
+	color: var(--ant-color-link);
+	font-variant-numeric: tabular-nums;
+}
+
+.send:focus-visible {
+	outline: var(--ant-line-width-focus) solid var(--ant-color-primary-border);
+	outline-offset: 2px;
+	border-radius: var(--ant-border-radius-sm);
+}
+
+.send:disabled {
+	color: var(--ant-color-text-disabled);
+	cursor: default;
+}
+
+.send:enabled:hover {
+	color: var(--ant-color-link-hover);
+}
+
+.digit {
+	min-inline-size: 1ch;
+	vertical-align: top;
+}
+
+.send > span,
+.digit > span {
+	grid-area: 1 / 1;
+}

@@ -1,0 +1,109 @@
+.tabs {
+	grid-area: tabs;
+}
+.tabs,
+.list {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	flex-shrink: 0;
+}
+.list {
+	position: relative;
+	isolation: isolate;
+	flex-shrink: 1;
+	overflow: auto hidden;
+	scrollbar-width: none;
+	overscroll-behavior-x: contain;
+	padding: 0 10px 2px 0;
+}
+.label,
+.remove {
+	flex: none;
+	height: 28px;
+	border: 0;
+	background: transparent;
+	color: var(--ant-color-text-secondary);
+	cursor: pointer;
+	outline-offset: -2px;
+	transition: background-color 100ms ease;
+}
+.label {
+	padding: 0 4px 0 10px;
+	max-width: 160px;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	font-size: 13px;
+	line-height: 28px;
+	border-radius: 7px 0 0 7px;
+}
+.remove {
+	width: 24px;
+	margin-right: 4px;
+	padding-right: 4px;
+	font:
+		16px / 28px Arial,
+		sans-serif;
+	border-radius: 0 7px 7px 0;
+}
+.label[aria-current] {
+	color: var(--ant-color-text);
+	font-weight: 600;
+}
+.label:is(:hover, :focus-visible),
+.label:has(+ .remove:is(:hover, :focus-visible)),
+.remove:is(:hover, :focus-visible),
+.label:is(:hover, :focus-visible) + .remove {
+	background: var(--shell-hover);
+	color: var(--ant-color-text);
+}
+.label + .remove:hover {
+	color: var(--ant-color-error);
+}
+.more {
+	margin-left: auto;
+	flex: none;
+	color: var(--ant-color-text-secondary);
+}
+.arc,
+.arrow {
+	position: absolute;
+	bottom: 0;
+	z-index: -1;
+	pointer-events: none;
+	transform-origin: center bottom;
+	background: var(--ant-color-bg-container);
+}
+.arrow {
+	height: 7px;
+	clip-path: path("M0 7 C4 7 6 0 9 0 S14 7 18 7Z");
+}
+.arc {
+	height: 100%;
+	border-radius: var(--shell-radius) var(--shell-radius) 0 0;
+}
+.arc::after,
+.arc::before {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	width: var(--shell-radius);
+	height: var(--shell-radius);
+	right: calc(-1 * var(--shell-radius));
+	background: radial-gradient(
+		circle at right top,
+		transparent calc(var(--shell-radius) - 0.5px),
+		var(--ant-color-bg-container) var(--shell-radius)
+	);
+}
+.arc::before {
+	left: calc(-1 * var(--shell-radius));
+	transform: scaleX(-1);
+}
+@media (prefers-reduced-motion: reduce) {
+	.label,
+	.remove {
+		transition: none;
+	}
+}

@@ -1,0 +1,93 @@
+.page {
+	min-height: 100dvh;
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+	position: relative;
+	overflow: hidden;
+	background:
+		radial-gradient(ellipse at 84% 22%, color-mix(in srgb, var(--ant-color-primary) 11%, transparent), transparent 38%),
+		radial-gradient(ellipse at 16% 88%, color-mix(in srgb, #f2a340 12%, transparent), transparent 40%),
+		linear-gradient(135deg, #fff9f4 0%, #fffdfb 58%, #fff3eb 100%);
+}
+
+.page::before {
+	position: absolute;
+	top: 50%;
+	right: clamp(24px, 11vw, 200px);
+	width: clamp(240px, 27vw, 400px);
+	aspect-ratio: 1;
+	background: var(--ant-color-primary);
+	mask: var(--brand-mask);
+	opacity: 0.045;
+	transform: translateY(-50%);
+	content: "";
+	pointer-events: none;
+}
+
+.header {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 56px;
+	padding: 0 24px;
+}
+
+.box {
+	place-self: safe center;
+	width: min(357px, calc(100% - 48px));
+	margin: 24px;
+	padding: 24px;
+	background: var(--ant-color-bg-container);
+	border: 1px solid color-mix(in srgb, var(--ant-color-primary) 14%, var(--ant-color-border));
+	border-radius: 8px;
+	box-shadow: 0 20px 64px rgb(94 30 18 / 9%);
+	box-sizing: content-box;
+	position: relative;
+	z-index: 1;
+}
+
+.box > :global(.ant-typography) {
+	margin: 8px 0 16px;
+}
+
+.footer {
+	position: relative;
+	z-index: 1;
+	padding: 10px 24px 16px;
+	text-align: center;
+	line-height: 18px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+:global(html[data-theme="dark"]) .page {
+	background:
+		radial-gradient(ellipse at 84% 22%, color-mix(in srgb, var(--ant-color-primary) 16%, transparent), transparent 38%),
+		linear-gradient(135deg, #181312 0%, #201817 58%, #291815 100%);
+}
+
+:global(html[data-theme="dark"]) .page::before {
+	opacity: 0.08;
+}
+
+@media (max-width: 720px) {
+	.header {
+		padding: 0 16px;
+	}
+}
+
+@media (max-width: 480px) {
+	.box {
+		width: calc(100% - 32px);
+		box-sizing: border-box;
+		margin: 16px;
+		padding: 20px;
+	}
+	.header {
+		font-size: 14px;
+	}
+}
